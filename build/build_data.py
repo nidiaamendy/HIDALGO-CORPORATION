@@ -6,7 +6,9 @@ Archivos esperados en RAW_DIR (respuestas de ads_get_ad_entities):
   camps*.txt|json       nivel campaña, time_increment=monthly
   agegender*.json       nivel cuenta, breakdowns age+gender, monthly
   country*.json         nivel cuenta, breakdown country, monthly
-  ads*.txt|json         nivel anuncio, breakdown publisher_platform, monthly
+  ads*.txt|json         nivel anuncio, monthly; con breakdown publisher_platform, o sin desglose si se usan:
+  platacct*.json        nivel cuenta, breakdown publisher_platform, monthly (plataformas del mes)
+  platads*.json         nivel anuncio con object_ids de los anuncios principales, breakdown publisher_platform, monthly
 Mes en curso (parcial): si el detalle diario no llega al último día del mes, el mes se marca con
   "partial": "AAAA-MM-DD" (último día con datos). Para compararlo contra los mismos días del mes anterior:
   cmpacct_AAAA-MM.json   nivel cuenta, time_increment=all_days, mes ANTERIOR del día 1 al mismo día de corte
@@ -120,7 +122,23 @@ for x in rows('ads'):
     if p:
         a['plat'][p] = a['plat'].get(p, 0) + inum(x['impressions'])
         P = plat[m][p]; P['imp'] += inum(x['impressions']); P['spend'] += sp(x); P['lead'] += inum(x.get('lead')); P['conv'] += inum(x.get(CONV)); P['eng'] += inum(x.get('post_engagement')); P['clk'] += inum(x.get('link_click'))
+# Alternativa más liviana: anuncios sin desglose (ads*) + plataformas a nivel cuenta (platacct*)
+# + reparto por plataforma solo de los anuncios principales (platads*, nivel anuncio con object_ids).
+acct_plat = rows('platacct')
+if acct_plat:
+    plat = defaultdict(lambda: defaultdict(lambda: dict(imp=0, spend=0.0, lead=0, conv=0, eng=0, clk=0)))
+    for x in acct_plat:
+        p = PLAT.get(x.get('publisher_platform'))
+        if not p: continue
+        P = plat[mon(x)][p]; P['imp'] += inum(x['impressions']); P['spend'] += sp(x); P['lead'] += inum(x.get('lead')); P['conv'] += inum(x.get(CONV)); P['eng'] += inum(x.get('post_engagement')); P['clk'] += inum(x.get('link_click'))
+ad_plat = defaultdict(dict)
+for x in rows('platads'):
+    p = PLAT.get(x.get('publisher_platform'))
+    if 'id' not in x or not p: continue
+    k = (mon(x), x['id']); ad_plat[k][p] = ad_plat[k].get(p, 0) + inum(x['impressions'])
 for m, d in ads.items():
+    for aid, a in d.items():
+        if (m, aid) in ad_plat: a['plat'] = ad_plat[(m, aid)]
     top = sorted(d.values(), key=lambda a: -a['imp'])[:12]
     for a in top:
         a['spend'] = round(a['spend'], 2)
@@ -134,7 +152,10 @@ for m, v in M.items():
     if 'daily' not in v: continue
     y, mo = int(m[:4]), int(m[5:])
     last = max(d['d'] for d in v['daily'])
-    v['partial'] = f'{m}-{last:02d}' if last < calendar.monthrange(y, mo)[1] else None
+    import datetime as _dt
+    _hoy = _dt.date.today()
+    es_mes_en_curso = (y, mo) == (_hoy.year, _hoy.month)
+    v['partial'] = f'{m}-{last:02d}' if es_mes_en_curso and last < calendar.monthrange(y, mo)[1] else None
     if not v['partial']: v['cmpPrev'] = None
 for f in sorted(glob.glob(os.path.join(RAW, 'cmpacct_*'))):
     m = re.search(r'cmpacct_(\d{4}-\d{2})', f).group(1)
