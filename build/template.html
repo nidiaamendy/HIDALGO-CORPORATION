@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Reporte Meta Ads · Hidalgo Tours · 2026</title>
+<title>Reporte Meta Ads · __BRAND__</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -38,6 +38,8 @@ body{margin:0;background:var(--bg)}
 .pill:hover{color:var(--text-primary);border-color:var(--axis)}
 .pill[aria-pressed="true"]{background:var(--pill);color:var(--pill-text);border-color:var(--pill)}
 .pill.year{margin-right:6px}
+.nav .back{font-size:13px;font-weight:700;color:var(--text-secondary);text-decoration:none;margin-right:12px;white-space:nowrap;padding:6px 0}
+.nav .back:hover{color:var(--text-primary)}
 header{margin-top:20px}
 header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);font-weight:700}
 h1{font-size:34px;line-height:1.15;margin:8px 0 12px;font-weight:800;letter-spacing:-.02em}
@@ -223,7 +225,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);font-
 <section>
  <h2>Notas</h2>
  <ul class="notes">
-  <li><b>Fuente:</b> Meta Ads, cuenta HIDALGO TOURS BM (Hidalgo Corp). Atribución: clic de 7 días o visualización de 1 día. Última actualización: <span id="upd"></span>.</li>
+  <li><b>Fuente:</b> Meta Ads, cuenta __ACCOUNT__ (Hidalgo Corp). Atribución: clic de 7 días o visualización de 1 día. Última actualización: <span id="upd"></span>.</li>
   <li><b>Leads:</b> formularios instantáneos completados. <b>Conversaciones:</b> conversaciones de mensajes iniciadas (WhatsApp) después de 7 días sin contacto.</li>
   <li><b>Interacciones:</b> todas las acciones sobre el anuncio (reacciones, comentarios, compartidos, clics y reproducciones). Tasa = interacciones ÷ impresiones.</li>
   <li><b>ThruPlays:</b> reproducciones de video de 15 segundos o hasta el final.</li>
@@ -233,11 +235,12 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);font-
  </ul>
 </section>
 
-<footer><span>Información confidencial · Propiedad de Hidalgo Corp</span><span>Reporte de Meta Ads · Hidalgo Tours</span></footer>
+<footer><span>Información confidencial · Propiedad de Hidalgo Corp</span><span>Reporte de Meta Ads · __BRAND__</span></footer>
 </div></div>
 
 <script>
 const DATA = __DATA__;
+const BRAND = DATA.brand || 'Hidalgo Tours', ACCT = DATA.account || '';
 const $ = s => document.querySelector(s);
 const MN = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const MS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -339,7 +342,7 @@ const kpiCard = (l,v,n,dh) => `<div class="card kpi"><div class="lab">${l}</div>
 
 // ---- NAV
 function nav(cur){
-  $('#nav').innerHTML = `<span class="brand">Hidalgo Tours</span><button class="pill year" data-k="year" aria-pressed="${cur==='year'}">Año ${YEAR}</button>` +
+  $('#nav').innerHTML = `<a class="back" href="../" title="Ver todas las marcas">← Marcas</a><span class="brand">${BRAND}</span><button class="pill year" data-k="year" aria-pressed="${cur==='year'}">Año ${YEAR}</button>` +
     KEYS.map(k=>`<button class="pill" data-k="${k}" aria-pressed="${cur===k}"${PARTIAL(k)?` title="Mes en curso: datos al ${pDay(k)}"`:''}>${mShort(k)}${PARTIAL(k)?' ·':''}</button>`).join('');
   $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{ location.hash = b.dataset.k==='year' ? 'anio' : 'mes-'+b.dataset.k; });
   const sel=$('#nav').querySelector('[aria-pressed="true"]'); if(sel) sel.scrollIntoView({block:'nearest',inline:'center'});
@@ -352,11 +355,11 @@ function renderYear(){
     leadSpend:sum(KEYS,k=>DV[k].leadSpend), leadRes:sum(KEYS,k=>sum(DV[k].leadCamps,'results')), convSpend:sum(KEYS,k=>DV[k].convSpend), convRes:sum(KEYS,k=>sum(DV[k].convCamps,'results'))};
   const per = `${mName(first)} a ${mName(last)} ${YEAR}`+(PARTIAL(last)?` (${mName(last)} al ${pDay(last)})`:'');
   $('#eyebrow').textContent = `Reporte de pauta · Meta Ads · ${cap(per)}`;
-  $('#title').textContent = `Hidalgo Tours: resumen del año ${YEAR}`;
+  $('#title').textContent = `${BRAND}: resumen del año ${YEAR}`;
   const best = KEYS.reduce((a,b)=>DV[b].spend>DV[a].spend?b:a);
   const bestLead = KEYS.reduce((a,b)=>DV[b].lead>DV[a].lead?b:a);
   $('#lede').innerHTML = `De ${per} se invirtieron <b>${bs(T.spend,0)}</b> en Meta Ads, con <b>${short(T.imp)} impresiones</b>, <b>${nf(T.lead)} leads</b> y <b>${nf(T.conv)} conversaciones</b> de WhatsApp. El mes de mayor inversión fue ${mName(best)} y el de más leads, ${mName(bestLead)}.`;
-  $('#chips').innerHTML = [`Periodo: ${cap(per)}`,`Cuenta: HIDALGO TOURS BM`,`${KEYS.length} meses`,`Montos en bolivianos (Bs)`].map(c=>`<span class="chip">${c}</span>`).join('');
+  $('#chips').innerHTML = [`Periodo: ${cap(per)}`,`Cuenta: ${ACCT}`,`${KEYS.length} meses`,`Montos en bolivianos (Bs)`].map(c=>`<span class="chip">${c}</span>`).join('');
   $('#ysub').textContent = `Suma de ${per}. Debajo, el promedio mensual.`;
   const n=KEYS.length;
   $('#ykpis').innerHTML = [
@@ -406,11 +409,11 @@ function renderMonth(k){
   const nm=mName(k);
   $('#eyebrow').textContent = `Reporte de pauta · Meta Ads · ${cap(nm)} ${k.slice(0,4)}`;
   const nCamp = M.camps.filter(c=>!c.name.startsWith('Otras')).length;
-  $('#title').textContent = M.title || `Hidalgo Tours: resultados de ${nm}`;
+  $('#title').textContent = M.title || `${BRAND}: resultados de ${nm}`;
   const lastDay = part ? pDay(k) : new Date(+k.slice(0,4), +k.slice(5), 0).getDate();
   const pref = part ? (Pc ? `los mismos días de ${mName(pk)}` : '') : (pk? mName(pk) : '');
   $('#lede').innerHTML = M.lede || `${part?`Del 1 al ${lastDay} de ${nm} (mes en curso)`:`En ${nm}`} se invirtieron <b>${bs(D.spend,0)}</b>${P?` (${chg(P.spend,D.spend)>=0?'+':'−'}${nf(Math.abs(chg(P.spend,D.spend)),0)}% vs. ${pref})`:''} y la pauta alcanzó a <b>${nf(D.reach)}</b> cuentas únicas. Generó <b>${nf(D.lead)} leads</b> por formulario y <b>${nf(D.conv)} conversaciones</b> de WhatsApp.`;
-  $('#chips').innerHTML = [`Periodo: 1–${lastDay} ${MS[+k.slice(5)-1].toLowerCase()} ${k.slice(0,4)}${part?' · mes en curso':''}`,'Cuenta: HIDALGO TOURS BM',`${nCamp} campañas con inversión`,'Montos en bolivianos (Bs)'].map(c=>`<span class="chip">${c}</span>`).join('');
+  $('#chips').innerHTML = [`Periodo: 1–${lastDay} ${MS[+k.slice(5)-1].toLowerCase()} ${k.slice(0,4)}${part?' · mes en curso':''}`,`Cuenta: ${ACCT}`,`${nCamp} campañas con inversión`,'Montos en bolivianos (Bs)'].map(c=>`<span class="chip">${c}</span>`).join('');
   $('#msub').textContent = part ? `Total de la cuenta del 1 al ${lastDay} de ${nm}.${P?` Debajo de cada indicador, la variación contra los mismos días de ${mName(pk)} (1–${+M.cmpPrev.until.slice(8)}).`:''}` : (P ? `Total de la cuenta en ${nm}. Debajo de cada indicador, la variación contra ${mName(pk)}.` : `Total de la cuenta en ${nm}.`);
   renderDay(k);
   const dd=(a,b,g)=>deltaHtml(P?chg(a,b):null,g,ref);
@@ -533,7 +536,7 @@ function route(){
   if(k!=='year' && !DATA.months[k]) k=KEYS[KEYS.length-1];
   nav(k);
   $('#view-year').classList.toggle('hide', k!=='year'); $('#view-month').classList.toggle('hide', k==='year');
-  document.title = k==='year' ? `Reporte Meta Ads · Hidalgo Tours · Año ${YEAR}` : `Reporte Meta Ads · Hidalgo Tours · ${cap(mName(k))} ${k.slice(0,4)}`;
+  document.title = k==='year' ? `Reporte Meta Ads · ${BRAND} · Año ${YEAR}` : `Reporte Meta Ads · ${BRAND} · ${cap(mName(k))} ${k.slice(0,4)}`;
   if(k==='year') renderYear(); else renderMonth(k);
   window.__cur=k;
 }

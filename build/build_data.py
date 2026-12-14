@@ -1,5 +1,5 @@
 """Convierte las extracciones crudas de Meta Ads en data.json (un bloque por mes).
-Uso: python3 build_data.py RAW_DIR data.json  (fusiona con el data.json existente si ya existe)
+Uso: python3 build/build_data.py RAW_DIR <marca>/data.json  (fusiona con el data.json existente si ya existe)
 Archivos esperados en RAW_DIR (respuestas de ads_get_ad_entities):
   account_monthly.json  lista [mes, reach, freq, imp, spend, cpm, eng, thru, clk, lead, conv]
   daily*.txt|json       nivel cuenta, time_increment=1
@@ -56,7 +56,7 @@ CTRY = {'BO':'Bolivia','PE':'Perú','AR':'Argentina','CO':'Colombia','EC':'Ecuad
         'PY':'Paraguay','VE':'Venezuela','CR':'Costa Rica','IT':'Italia','NL':'Países Bajos','CA':'Canadá','GT':'Guatemala',
         'DO':'Rep. Dominicana','SV':'El Salvador','HN':'Honduras','NI':'Nicaragua','CH':'Suiza','BE':'Bélgica','PT':'Portugal'}
 
-data = json.load(open(OUT)) if os.path.exists(OUT) else {'account': 'HIDALGO TOURS BM', 'currency': 'Bs', 'months': {}}
+data = json.load(open(OUT)) if os.path.exists(OUT) else {'brand': '', 'account': '', 'currency': 'Bs', 'months': {}}
 M = defaultdict(dict)
 
 acct_rows = []

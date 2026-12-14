@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reportes Meta Ads · Hidalgo Corp</title>
+<script>
+// Enlaces antiguos (#mes-AAAA-MM, #anio) apuntaban al reporte de Hidalgo Tours en la raíz.
+if (/^#(mes-\d{4}-\d{2}|anio)$/.test(location.hash)) location.replace('hidalgo-tours/' + location.hash);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+__TOKENS__
+.wrap{max-width:1120px;margin:0 auto;padding:40px 24px 64px}
+header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);font-weight:700}
+h1{font-size:34px;line-height:1.15;margin:8px 0 12px;font-weight:800;letter-spacing:-.02em}
+.lede{font-size:17px;color:var(--text-secondary);max-width:760px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.brand{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;color:inherit;text-decoration:none;transition:border-color .15s}
+a.brand:hover{border-color:var(--axis)}
+.brand h2{font-size:19px;margin:0;font-weight:800;letter-spacing:-.01em}
+.brand .acct{font-size:12px;color:var(--text-muted);font-weight:600;margin-top:2px}
+.chip{align-self:flex-start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--text-secondary)}
+.chip.ok{color:var(--good-text)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--grid);padding-top:14px}
+.stats .lab{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.stats .val{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.stats .sub{font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.pend{font-size:14px;color:var(--text-secondary);border-top:1px solid var(--grid);padding-top:14px;margin:0}
+.go{margin-top:auto;font-size:13px;font-weight:700;color:var(--accent)}
+footer{margin-top:48px;font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.wrap{padding:28px 16px 48px}.grid{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap">
+<header>
+ <div class="eyebrow">Hidalgo Corp · Meta Ads</div>
+ <h1>Reportes de Meta Ads por marca</h1>
+ <p class="lede">Inversión y resultados de Facebook e Instagram de cada marca, con vista mensual y anual. Elige una marca para ver su reporte.</p>
+</header>
+<div class="grid" id="grid"></div>
+<footer><span>Información confidencial · Propiedad de Hidalgo Corp</span><span id="upd"></span></footer>
+</div></div>
+<script>
+const SITE = __SITE__;
+const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const nf=(n,d=0)=>{ if(n==null||isNaN(n)) return '—'; const s=Math.abs(n).toFixed(d).split('.'); s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.'); return (n<0?'−':'')+s.join(','); };
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('grid').innerHTML = SITE.marcas.map(b=>{
+  const head=`<div><h2>${esc(b.nombre)}</h2><div class="acct">Cuenta ${esc(b.cuenta)}</div></div>`;
+  if(!b.ultimo) return `<div class="brand">${head}<span class="chip">Datos pendientes</span><p class="pend">${esc(b.aviso||'Estamos preparando el reporte de esta marca.')}</p></div>`;
+  const u=b.ultimo, mes=MN[+u.mes.slice(5)-1]+' '+u.mes.slice(0,4);
+  const cost=v=>v!=null?'Bs '+nf(v,2)+' c/u':'';
+  return `<a class="brand" href="${b.slug}/">${head}<span class="chip ok">${u.parcial?'Mes en curso: '+mes:'Último mes: '+mes}</span>
+   <div class="stats"><div><div class="lab">Inversión</div><div class="val">Bs ${nf(u.spend,0)}</div></div>
+   <div><div class="lab">Leads</div><div class="val">${nf(u.lead)}</div><div class="sub">${cost(u.cpl)}</div></div>
+   <div><div class="lab">Conversaciones</div><div class="val">${nf(u.conv)}</div><div class="sub">${cost(u.cpc)}</div></div></div>
+   <span class="go">Ver reporte →</span></a>`;
+}).join('');
+document.getElementById('upd').textContent = SITE.updated ? 'Última actualización: '+SITE.updated : '';
+</script>
+</body>
+</html>
