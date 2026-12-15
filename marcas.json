@@ -15,16 +15,16 @@
    }
   },
   {
-   "slug": "tika",
-   "nombre": "Tika",
-   "cuenta": "TIKA BM",
-   "ad_account_id": "1336307253755603",
+   "slug": "palacio-de-sal",
+   "nombre": "Palacio de Sal",
+   "cuenta": "PALACIO DE SAL BM",
+   "ad_account_id": "749657223880964",
    "tema": {
-    "bg": "#553528",
-    "bg2": "#3a2219",
+    "bg": "#5C0D16",
+    "bg2": "#921E30",
     "ink": "#FFFFFF",
-    "accent": "#E47113",
-    "font": "Poppins"
+    "accent": "#AEA06C",
+    "font": "Cormorant Garamond"
    }
   },
   {
@@ -41,29 +41,16 @@
    }
   },
   {
-   "slug": "palacio-de-sal",
-   "nombre": "Palacio de Sal",
-   "cuenta": "PALACIO DE SAL BM",
-   "ad_account_id": "749657223880964",
+   "slug": "tika",
+   "nombre": "Tika",
+   "cuenta": "TIKA BM",
+   "ad_account_id": "1336307253755603",
    "tema": {
-    "bg": "#5C0D16",
-    "bg2": "#921E30",
+    "bg": "#553528",
+    "bg2": "#3a2219",
     "ink": "#FFFFFF",
-    "accent": "#AEA06C",
-    "font": "Cormorant Garamond"
-   }
-  },
-  {
-   "slug": "suenos-y-leyendas",
-   "nombre": "Sueños y Leyendas Bolivia",
-   "cuenta": "SUEÑOS Y LEYENDAS BOLIVIA",
-   "ad_account_id": "1257437926163453",
-   "tema": {
-    "bg": "#DA242C",
-    "bg2": "#921E30",
-    "ink": "#FFFFFF",
-    "accent": "#FFFFFF",
-    "font": "Cormorant Garamond"
+    "accent": "#E47113",
+    "font": "Poppins"
    }
   },
   {
@@ -78,6 +65,19 @@
     "ink": "#FFFFFF",
     "accent": "#3D87CB",
     "font": "Exo 2"
+   }
+  },
+  {
+   "slug": "suenos-y-leyendas",
+   "nombre": "Sueños y Leyendas Bolivia",
+   "cuenta": "SUEÑOS Y LEYENDAS BOLIVIA",
+   "ad_account_id": "1257437926163453",
+   "tema": {
+    "bg": "#DA242C",
+    "bg2": "#921E30",
+    "ink": "#FFFFFF",
+    "accent": "#FFFFFF",
+    "font": "Cormorant Garamond"
    }
   }
  ]
