@@ -12,10 +12,10 @@
 .viz-root{color-scheme:dark;
  --b1:#000;--ac:#FF9E1B;--d1:#F4F1EA;--d2:#FF9E1B;
  --bg:color-mix(in srgb,var(--b1) 16%,#050505);--surface-1:color-mix(in srgb,var(--b1) 20%,#101010);--surface-2:color-mix(in srgb,var(--b1) 24%,#1a1a1a);
- --border:rgba(255,255,255,.09);--text-primary:#F6F4EF;--text-secondary:#C4C0B8;--text-muted:#8F8B83;
+ --border:rgba(255,255,255,.11);--text-primary:#F6F4EF;--text-secondary:rgba(255,255,255,.78);--text-muted:rgba(255,255,255,.56);
  --grid:rgba(255,255,255,.07);--axis:rgba(255,255,255,.28);
  --s1:var(--d1);--s2:var(--d2);--s3:#22c08a;--s4:#e0b000;--s5:#e07aa8;--s6:#6fa8ff;
- --good-text:#4ade80;--critical:#ff6b6b;--accent:var(--ac);--pill:var(--ac);--pill-text:#0b0b0b;
+ --good-text:#5ee89a;--critical:#ff9a9a;--accent:var(--ac);--pill:var(--ac);--pill-text:#0b0b0b;
  --fh:Manrope;--fb:Manrope}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg)}
@@ -482,6 +482,7 @@ const BRAND = DATA.brand || 'Hidalgo Tours', ACCT = DATA.account || '';
 const THEME = {"bg":"#000000","bg2":"#2b2b2a","ink":"#FFFFFF","accent":"#FF9E1B","font":"Poppins","c1":"#000000","c2":"#FF9E1B","d1":"#F4F1EA","d2":"#FF9E1B"};
 (function(){ const r=document.querySelector('.viz-root'), set=(k,v)=>{ if(v) r.style.setProperty(k,v); };
   set('--b1',THEME.bg); set('--ac',THEME.accent); set('--d1',THEME.d1); set('--d2',THEME.d2);
+  set('--bg',THEME.pbg); set('--surface-1',THEME.ps1); set('--surface-2',THEME.ps2);
   if(THEME.font){ const f=THEME.font, serif=/garamond|serif|playfair|cormorant/i.test(f);
     document.getElementById('brandfont').href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@400;500;600;700'+(serif?'':';800')+(serif?'&family=Poppins:wght@400;500;600;700;800':'')+'&display=swap';
     set('--fh',`'${f}'`); set('--fb', serif?'Poppins':`'${f}'`); }

@@ -214,7 +214,7 @@ function spark(b){
 }
 
 function card(b,i){
-  const t=b.tema||{}; const style=`--bg:${t.bg||'#222'};--bg2:${t.bg2||'#000'};--ink:${t.ink||'#fff'};--acc:${t.accent||'#FF9E1B'};--bf:'${t.font||'Montserrat'}'`;
+  const t=b.tema||{}; const style=`--bg:${t.bg||'#222'};--bg2:${t.bg2||'#000'};--ink:${t.ink||'#fff'};--acc:${t.accent_portada||t.accent||'#FF9E1B'};--bf:'${t.font||'Montserrat'}'`;
   const head=`${DECO}<h2 class="name">${esc(b.nombre)}</h2><div class="acct">Cuenta ${esc(b.cuenta)}</div>`;
   if(!b.ultimo) return `<div class="card pending" style="${style}" data-i="${i}">${head}<span class="chip"><i></i>Datos pendientes</span><p class="msg">${esc(b.aviso||'Estamos preparando el reporte de esta marca.')}</p><div class="bar"><i></i></div></div>`;
   const u=b.ultimo, mes=MN[+u.mes.slice(5)-1]+' '+u.mes.slice(0,4);

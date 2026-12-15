@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box}
 :root{--b1:#000;--ac:#FF9E1B;--fh:Manrope}
-body{margin:0;min-height:100vh;background:color-mix(in srgb,var(--b1) 16%,#050505);color:#F6F4EF;font-family:var(--fh),Manrope,system-ui,sans-serif}
+body{margin:0;min-height:100vh;background:var(--pbg,color-mix(in srgb,var(--b1) 16%,#050505));color:#F6F4EF;font-family:var(--fh),Manrope,system-ui,sans-serif}
 .nav{border-bottom:1px solid rgba(255,255,255,.09)}
 .nav .in{max-width:1120px;margin:0 auto;padding:16px 24px;display:flex;gap:14px;align-items:center}
 .nav a{font-size:13px;font-weight:700;color:#C4C0B8;text-decoration:none}
@@ -65,9 +65,9 @@ footer{margin-top:48px;font-size:12px;color:#8F8B83}
  <footer>Información confidencial · Propiedad de Hidalgo Corp</footer>
 </div>
 <script>
-const THEME = {"bg":"#165C7D","bg2":"#074F71","ink":"#FFFFFF","accent":"#3D87CB","font":"Exo 2","c1":"#165C7D","c2":"#9E652E","d1":"#D6D2C4","d2":"#3D87CB"};
+const THEME = {"bg":"#165C7D","bg2":"#074F71","ink":"#FFFFFF","accent":"#D6D2C4","font":"Exo 2","c1":"#165C7D","c2":"#9E652E","d1":"#D6D2C4","d2":"#3D87CB","accent_portada":"#3D87CB","pbg":"#074F71","ps1":"#165C7D","ps2":"#1E6A8C"};
 const r=document.documentElement;
-if(THEME.bg) r.style.setProperty('--b1',THEME.bg);
+if(THEME.bg) r.style.setProperty('--b1',THEME.bg); if(THEME.pbg) r.style.setProperty('--pbg',THEME.pbg);
 if(THEME.accent) r.style.setProperty('--ac',THEME.accent);
 if(THEME.font){ document.getElementById('brandfont').href='https://fonts.googleapis.com/css2?family='+THEME.font.replace(/ /g,'+')+':wght@400;600;700;800&display=swap'; r.style.setProperty('--fh',`'${THEME.font}'`); }
 document.getElementById('mk').textContent='Mallku Cueva'.trim().charAt(0);
