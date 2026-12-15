@@ -259,6 +259,45 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:44px;bor
 @media (max-width:1080px){.top3{grid-template-columns:1fr}.tc{grid-template-columns:120px 1fr}}
 @media print{.top3{grid-template-columns:repeat(3,1fr)!important}.tc{grid-template-columns:1fr!important}.tc .th{width:100%;height:150px}.tc .bar i{transform:none!important}}
 @media (prefers-reduced-motion:reduce){.tc .bar i{transform:none;transition:none}}
+
+/* ===== Creativos (formato del reporte de creativos) ===== */
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.phead .sub b{color:#ff8a8a}
+.sortl{font-size:13px;color:var(--text-muted);font-weight:600}
+.sortl select{margin-left:8px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:9px;padding:7px 10px;font:inherit;font-weight:700}
+.filters{display:flex;gap:22px;border-bottom:1px solid var(--border);margin-top:16px;flex-wrap:wrap}
+.filters button{background:none;border:0;padding:10px 0;margin-bottom:-1px;border-bottom:2px solid transparent;cursor:pointer;color:var(--text-muted);font:inherit;font-weight:700;font-size:14px}
+.filters button .n{color:var(--text-muted);margin-left:5px;font-weight:500;opacity:.8}
+.filters button[aria-pressed="true"]{color:var(--text-primary);border-bottom-color:var(--ac)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px;margin-top:20px}
+.tile{background:var(--surface-1);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(14px)}
+.tile.in{opacity:1;transform:none;transition:opacity .5s,transform .5s,border-color .3s,box-shadow .3s}
+.tile:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 40%,transparent);box-shadow:0 18px 40px -24px color-mix(in srgb,var(--ac) 70%,transparent)}
+.shot{position:relative;aspect-ratio:4/5;background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 25%,#151515),#0b0b0b);display:grid;place-items:center;color:var(--text-muted);font-weight:700;overflow:hidden}
+.shot .ph{font-family:var(--fh);font-size:56px;font-weight:800;color:color-mix(in srgb,var(--ac) 75%,#fff);opacity:.6}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.tile:hover .shot img{transform:scale(1.05)}
+.shot .fmt{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px;backdrop-filter:blur(4px)}
+.shot .st{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:#111;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px}
+.shot .st i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.tile .body{padding:14px 16px 12px;flex:1;display:flex;flex-direction:column}
+.tile .nm{font-family:var(--fh);font-weight:800;font-size:16px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .set{font-size:12px;color:var(--text-muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .kv{display:grid;grid-template-columns:1.2fr .9fr 1fr;gap:10px;margin-top:14px}
+.tile .kv .v{white-space:nowrap;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile .kv .l{font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .minor{font-size:12px;color:var(--text-muted);margin-top:10px;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:4px 12px}
+.tile .minor a{margin-left:auto;color:var(--ac);font-weight:700}
+.health{padding:9px 16px;font-size:13px;font-weight:700;border-top:1px solid var(--border)}
+.health small{display:block;font-weight:500;font-size:12px;opacity:.9}
+.h-healthy{background:rgba(74,222,128,.10);color:#6ee7a0}
+.h-watch{background:rgba(250,204,21,.10);color:#facc15}
+.h-renew,.h-error{background:rgba(255,107,107,.12);color:#ff8a8a}
+.h-paused{background:var(--surface-2);color:var(--text-muted)}
+.more{display:block;margin:22px auto 0;background:transparent;border:1px solid var(--ac);color:var(--ac);border-radius:999px;padding:9px 22px;font:inherit;font-weight:800;cursor:pointer}
+.more:hover{background:var(--ac);color:#0b0b0b}
+@media print{.tile{opacity:1!important;transform:none!important}.tiles{grid-template-columns:repeat(4,1fr)!important}.more,.sortl,.filters{display:none!important}}
+@media (prefers-reduced-motion:reduce){.tile{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -351,15 +390,13 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:44px;bor
    <div class="card"><p class="ctitle">Alcance por edad</p><div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Mujeres</span><span><i class="sw" style="background:var(--s2)"></i>Hombres</span></div><div class="chart" id="ch-age"></div></div>
   </div>
  </section>
- <section>
+ <section id="sec-crea">
   <h2>Creativos</h2>
-  <p class="sub">Los 12 anuncios con más impresiones del mes. La barra muestra cómo se repartieron sus impresiones entre plataformas.</p>
-  <div class="card"><div class="legend" id="leg-ads"></div><div id="ads"></div></div>
- </section>
- <section>
-  <h2>Detalle diario</h2>
-  <p class="sub">Total de la cuenta por día.</p>
-  <div class="card tblwrap"><table id="daily"></table></div>
+  <div class="phead"><p class="sub" id="crea-sub" style="margin:0"></p>
+   <label class="sortl">Ordenar por<select id="crea-sort"><option value="spend">Mayor inversión</option><option value="res">Más resultados</option><option value="cpr">Menor costo por resultado</option></select></label></div>
+  <div class="filters" id="crea-tabs"></div>
+  <div class="tiles" id="crea-tiles"></div>
+  <button class="more hide" id="crea-more"></button>
  </section>
 </div>
 
@@ -584,20 +621,7 @@ function renderMonth(k){
   const ages=['18-24','25-34','35-44','45-54','55-64','65+'];
   const A=ages.map(a=>({a, f:AG.find(x=>x.age===a&&x.g==='female')||{reach:0,lead:0,conv:0}, m:AG.find(x=>x.age===a&&x.g==='male')||{reach:0,lead:0,conv:0}}));
   hbars('#ch-age', A, [{c:'--s1',get:a=>a.f.reach,fmt:short},{c:'--s2',get:a=>a.m.reach,fmt:short}], {label:a=>a.a+' años', lw:80, tip:a=>`<div class="r"><i class="sw" style="background:${css('--s1')}"></i>Mujeres<b>${nf(a.f.reach)}</b></div><div class="r"><i class="sw" style="background:${css('--s2')}"></i>Hombres<b>${nf(a.m.reach)}</b></div><div class="r">Leads<b>${nf(a.f.lead+a.m.lead)}</b></div><div class="r">Conversaciones<b>${nf(a.f.conv+a.m.conv)}</b></div>`});
-  // creatives
-  const PC={'Facebook':'--s1','Instagram':'--s2','WhatsApp':'--s3','Threads':'--s4','Audience Network':'--s5','Messenger':'--s6'};
-  const used=new Set((M.ads||[]).flatMap(a=>Object.keys(a.plat)));
-  $('#leg-ads').innerHTML = Object.entries(PC).filter(([k])=>used.has(k)).map(([k,v])=>`<span><i class="sw" style="background:var(${v})"></i>${k}</span>`).join('');
-  const maxImp = Math.max(1,...(M.ads||[]).map(a=>a.imp));
-  $('#ads').innerHTML = (M.ads||[]).map(a=>{
-    const segs = Object.entries(a.plat).filter(([p,v])=>v/a.imp>=0.004).sort((x,y)=>Object.keys(PC).indexOf(x[0])-Object.keys(PC).indexOf(y[0]));
-    const res = a.rtype==='Alcance'||a.rtype==='—' ? `${bs(a.spend)} invertidos · ${nf(a.eng)} interacciones` : `${nf(a.results)} ${a.rtype.toLowerCase()} · ${a.cpr<0.05?bs(a.cpr,3):bs(a.cpr)} c/u · CTR ${pct(a.ctr,2)}`;
-    return `<div class="cr"><div><div class="nm">${a.name}</div><div class="cp">${a.camp}</div></div><div><div class="bar" style="width:${Math.max(8,a.imp/maxImp*100)}%">${segs.map(([p,v])=>`<i title="${p}: ${nf(v)} (${pct(v/a.imp*100)})" style="flex:${v};background:var(${PC[p]||'--axis'})"></i>`).join('')}</div><div class="rs">${res}</div></div><div class="im">${short(a.imp)}</div></div>`;
-  }).join('');
-  // daily table
-  $('#daily').innerHTML = '<thead><tr><th>Fecha</th><th class="n">Alcance</th><th class="n">Impresiones</th><th class="n">Interacciones</th><th class="n">Tasa int.</th><th class="n">ThruPlays</th><th class="n">Leads</th><th class="n">Conv.</th><th class="n">Inversión</th><th class="n">CPM</th></tr></thead><tbody>' +
-    dl.map(d=>`<tr><td>${String(d.d).padStart(2,'0')}/${k.slice(5)}</td><td class="n">${nf(d.reach)}</td><td class="n">${nf(d.imp)}</td><td class="n">${nf(d.eng)}</td><td class="n">${d.imp?pct(d.eng/d.imp*100):'—'}</td><td class="n">${nf(d.thru)}</td><td class="n">${nf(d.lead)}</td><td class="n">${nf(d.conv)}</td><td class="n">${bs(d.spend)}</td><td class="n">${d.imp?bs(d.spend/d.imp*1000):'—'}</td></tr>`).join('') +
-    `<tr><td><b>Total</b></td><td class="n"><b>${nf(D.reach)}*</b></td><td class="n"><b>${nf(D.imp)}</b></td><td class="n"><b>${nf(D.eng)}</b></td><td class="n"><b>${pct(D.engR)}</b></td><td class="n"><b>${nf(D.thru)}</b></td><td class="n"><b>${nf(D.lead)}</b></td><td class="n"><b>${nf(D.conv)}</b></td><td class="n"><b>${bs(D.spend)}</b></td><td class="n"><b>${bs(D.cpm)}</b></td></tr></tbody>`;
+  renderCrea(k);
 }
 
 // ===== Overview del mes =====
@@ -737,7 +761,7 @@ const CREA=window.CREA_BASE||'https://nidiaamendy.github.io/PERFORMANCE-CREATIVO
 const SLUG='jardines-de-uyuni';
 let PIEZAS=null;
 (function(){ if(!SLUG) return; const sc=document.createElement('script'); sc.async=true; sc.src=CREA+'data/'+SLUG+'/piezas.js';
-  sc.onload=()=>{ PIEZAS=(window.RPT||{})[SLUG+'/piezas']||null; if(window.__cur&&window.__cur!=='year') renderTop(window.__cur); }; document.head.appendChild(sc); })();
+  sc.onload=()=>{ PIEZAS=(window.RPT||{})[SLUG+'/piezas']||null; if(window.__cur&&window.__cur!=='year'){ renderTop(window.__cur); renderCrea(window.__cur); } }; document.head.appendChild(sc); })();
 const ICO={Facebook:'<svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>',
   Instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#E1306C"/><circle cx="12" cy="12" r="4" stroke="#F77737"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>'};
 function renderTop(k){
@@ -765,6 +789,60 @@ function renderTop(k){
       <div class="ft">${save!=null&&save>0?`<b>${nf(save,0)}% más barato</b> que el promedio de la cuenta (${bs(ref.cpr)})`:(save!=null&&save<-3?`<span style="color:var(--critical);font-weight:700">${nf(-save,0)}% más caro</span> que el promedio de la cuenta (${bs(ref.cpr)})`:`Costo similar al promedio de la cuenta (${bs(ref.cpr)})`)} · aportó el ${pct(share,0)} de los ${isL?'leads':'mensajes'}</div></div>`; }).join('');
   const cards=[...host.querySelectorAll('.tc')];
   cards.forEach((c,j)=>{ setTimeout(()=>c.classList.add('in'), REDUCE||PRINTING?0:200+j*150); const v=c.querySelector('.mv'); countTo(v, +v.dataset.v, x=>bs(x)); });
+}
+// ===== Creativos (formato del reporte de creativos) =====
+const RPTL={}; 
+function loadRPT(key){ if(RPTL[key]) return RPTL[key]; RPTL[key]=new Promise(res=>{ const sc=document.createElement('script'); sc.src=CREA+'data/'+key+'.js'; sc.onload=()=>res((window.RPT||{})[key]||null); sc.onerror=()=>res(null); document.head.appendChild(sc); }); return RPTL[key]; }
+const CS={tab:'active',sort:'spend',limit:12,k:null};
+const HL={healthy:'Sana',watch:'Vigilar',renew:'Renovar'};
+const STL={active:['Activa','#22c08a'],paused:['Pausada','#8F8B83'],error:['Con error','#ff6b6b']};
+const RT={Leads:'lead',Conversaciones:'conv',Alcance:'reach',Interacciones:'eng','Clics en el enlace':'click','Visitas a la web':'lpv'};
+const RL={lead:'Leads',conv:'Conversaciones',reach:'Alcance',eng:'Interacciones',click:'Clics',lpv:'Visitas',none:'Resultados'};
+const cprOf=(sp,res,rt)=>!res||rt==='none'?null:(rt==='reach'?sp/res*1000:sp/res);
+const cprLab=rt=>rt==='reach'?'Costo/1.000':'Costo/res.';
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function renderCrea(k){
+  if(CS.k!==k){ CS.k=k; CS.tab='active'; CS.limit=12; }
+  let rows=[]; let full=false;
+  const R = SLUG ? await loadRPT(SLUG+'/'+k) : null;
+  if(window.__cur!==k) return;
+  if(R && R.ads && PIEZAS){
+    full=true; const camps=Object.fromEntries((R.campaigns||[]).map(c=>[c.id,c]));
+    for(const [aid,byC] of Object.entries(R.ads)){ const p=PIEZAS[aid]; if(!p) continue; const c=camps[p.campaign_id]||{rtype:'none',rlabel:'Resultados',short:''};
+      const m=Object.values(byC).reduce((a,x)=>({spend:a.spend+(x.spend||0),res:a.res+(x.res||0),imp:a.imp+(x.imp||0),reach:a.reach+(x.reach||0),clicks:a.clicks+(x.clicks||0)}),{spend:0,res:0,imp:0,reach:0,clicks:0});
+      if(m.spend<1) continue;
+      const st=p.status==='ACTIVE'?'active':(['WITH_ISSUES','DISAPPROVED'].includes(p.status)?'error':'paused');
+      rows.push({name:p.name,set:p.adset,camp:c.short||c.name||'',fmt:p.dynamic?'Dinámico':p.format,thumb:p.thumb?CREA+p.thumb:'',link:p.link,created:p.created,st,health:st==='active'?(p.health&&p.health.ALL):null,reasons:(p.reasons&&p.reasons.ALL)||[],l7:p.last7&&p.last7.ALL,rt:c.rtype,rl:c.rlabel,...m}); }
+  }
+  if(!full){ rows=(DATA.months[k].ads||[]).map(a=>{ const rt=RT[a.rtype]||'none'; const pz=PIEZAS&&a.id?PIEZAS[a.id]:null;
+    return {name:a.name,set:pz?pz.adset:a.camp,camp:a.camp,fmt:pz?(pz.dynamic?'Dinámico':pz.format):'Anuncio',thumb:pz&&pz.thumb?CREA+pz.thumb:'',link:pz?pz.link:'',created:pz?pz.created:null,st:null,health:null,reasons:[],l7:null,rt,rl:RL[rt],spend:a.spend,res:a.results,imp:a.imp,reach:0,clicks:a.clk}; }); }
+  const cnt={all:rows.length,active:0,healthy:0,watch:0,renew:0,paused:0,error:0}; rows.forEach(r=>{ if(r.st) cnt[r.st]++; if(r.health) cnt[r.health]++; });
+  const tabs=[['active','Activas'],['healthy','Sanas'],['watch','Vigilar'],['renew','Renovar'],['paused','Pausadas'],['error','Con error'],['all','Todas']].filter(([t])=>t==='all'||cnt[t]);
+  if(full&&!cnt[CS.tab]&&CS.tab!=='all') CS.tab=cnt.active?'active':'all';
+  const TAB=full?CS.tab:'all';
+  $('#crea-tabs').classList.toggle('hide', !full);
+  $('#crea-tabs').innerHTML=tabs.map(([t,l])=>`<button data-t="${t}" aria-pressed="${TAB===t}">${l}<span class="n">${cnt[t]}</span></button>`).join('');
+  $('#crea-tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{CS.tab=b.dataset.t; CS.limit=12; renderCrea(k);});
+  $('#crea-sub').innerHTML = full ? `${cnt.renew?`<b>${cnt.renew} para renovar</b> y `:''}${cnt.watch} para vigilar de ${cnt.active} piezas activas · ${rows.length} piezas con inversión en el mes.` : `Los ${rows.length} anuncios con más impresiones del mes.`;
+  const so={spend:(a,b)=>b.spend-a.spend,res:(a,b)=>b.res-a.res,cpr:(a,b)=>(cprOf(a.spend,a.res,a.rt)??1e12)-(cprOf(b.spend,b.res,b.rt)??1e12)};
+  const list=rows.filter(r=>TAB==='all'||r.st===TAB||r.health===TAB).sort(so[CS.sort]);
+  const fs=$('#crea-sort'); fs.value=CS.sort; fs.onchange=()=>{CS.sort=fs.value; renderCrea(k);};
+  const TODAY=new Date();
+  $('#crea-tiles').innerHTML = list.length ? list.slice(0,CS.limit).map(r=>{ const v=cprOf(r.spend,r.res,r.rt);
+    const days=r.created?Math.round((TODAY-new Date(r.created+'T12:00:00'))/864e5):null;
+    const freq=r.st==='active'&&r.l7&&r.l7.freq?`Frecuencia 7 días ${nf(r.l7.freq,1)}`:(r.reach?`Frecuencia ${nf(r.imp/r.reach,1)}`:'');
+    let hc='',ht='',hs='';
+    if(r.st==='active'&&r.health){ hc='h-'+r.health; ht=HL[r.health]||''; const rs=r.reasons.slice(); if(days!=null&&!rs.some(x=>x.includes('días al aire'))) rs.unshift(`${days} días al aire`); hs=rs.join('. ')+(r.reasons.length?'.':', sin alertas en la última semana.'); }
+    else if(r.st==='error'){ hc='h-error'; ht='Con error'; hs='Meta reporta problemas de entrega.'; }
+    else if(r.st==='paused'){ hc='h-paused'; ht='Pausada'; hs=r.created?`Creada el ${r.created.split('-').reverse().join('/')}.`:''; }
+    return `<article class="tile"><div class="shot"><span class="ph">${esc(((r.name.replace(/^\s*ad\s*\d+\s*[-–:]\s*/i,'').trim()[0])||'★').toUpperCase())}</span>${r.thumb?`<img loading="lazy" src="${esc(r.thumb)}" alt="${esc(r.name)}" onerror="this.remove()">`:''}
+      <span class="fmt">${esc(r.fmt)}</span>${r.st?`<span class="st"><i style="background:${STL[r.st][1]}"></i>${STL[r.st][0]}</span>`:''}</div>
+      <div class="body"><div class="nm">${esc(r.name)}</div><div class="set" title="${esc(r.set)}">${esc(r.set)}</div>
+      <div class="kv"><div><div class="v">${bs(r.spend,0)}</div><div class="l">Inversión</div></div><div><div class="v">${r.rt==='none'?'–':nf(r.res)}</div><div class="l">${esc(r.rl==='Conversaciones'?'Conv.':r.rl)}</div></div><div><div class="v">${v==null?'–':bs(v)}</div><div class="l">${cprLab(r.rt)}</div></div></div>
+      <div class="minor"><span>CTR ${r.imp?pct(r.clicks/r.imp*100,2):'—'}</span><span>${nf(r.imp)} impr.</span>${freq?`<span>${freq}</span>`:''}${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Ver publicación</a>`:''}</div></div>
+      ${ht?`<div class="health ${hc}">${ht}<small>${esc(hs)}</small></div>`:''}</article>`; }).join('') : '<p class="sub">No hay piezas en este filtro.</p>';
+  const mb=$('#crea-more'); const rest=list.length-CS.limit; mb.classList.toggle('hide', rest<=0); mb.textContent=`Mostrar ${Math.min(12,rest)} piezas más`; mb.onclick=()=>{CS.limit+=12; renderCrea(k);};
+  [...document.querySelectorAll('#crea-tiles .tile')].forEach((t,j)=>setTimeout(()=>t.classList.add('in'), REDUCE||PRINTING?0:Math.min(j,12)*60));
 }
 // ===== Resultados por país / región =====
 const REG={'Bolivia':'Bolivia','Perú':'Sudamérica','Argentina':'Sudamérica','Chile':'Sudamérica','Colombia':'Sudamérica','Ecuador':'Sudamérica','Brasil':'Sudamérica','Uruguay':'Sudamérica','Paraguay':'Sudamérica','Venezuela':'Sudamérica',
@@ -818,13 +896,13 @@ function reveal(){
 // ===== PDF =====
 function exportPDF(){
   document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
-  document.querySelectorAll('#ov-kpis .ok, #ov-conc li, .cbar, .tc').forEach(e=>e.classList.add('in'));
+  document.querySelectorAll('#ov-kpis .ok, #ov-conc li, .cbar, .tc, .tile').forEach(e=>e.classList.add('in'));
   PRINTING=true; document.querySelectorAll('[data-final]').forEach(e=>e.textContent=e.dataset.final);
   const t=document.title; document.title=t.replace(/ · /g,' - ');
   setTimeout(()=>{ window.print(); document.title=t; }, 80);
 }
 
-window.addEventListener('beforeprint',()=>{ PRINTING=true; document.querySelectorAll('[data-final]').forEach(e=>e.textContent=e.dataset.final); document.querySelectorAll('.rv, #ov-kpis .ok, #ov-conc li, .cbar, .tc').forEach(e=>e.classList.add('in')); });
+window.addEventListener('beforeprint',()=>{ PRINTING=true; document.querySelectorAll('[data-final]').forEach(e=>e.textContent=e.dataset.final); document.querySelectorAll('.rv, #ov-kpis .ok, #ov-conc li, .cbar, .tc, .tile').forEach(e=>e.classList.add('in')); });
 
 // ---- ROUTER
 function route(){
