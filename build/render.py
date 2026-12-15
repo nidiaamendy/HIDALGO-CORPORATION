@@ -15,7 +15,7 @@ B = lambda *p: os.path.join(ROOT, 'build', *p)
 TOKENS = open(B('estilos_base.css')).read()
 js = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
-def render_brand(data_path, tpl_path, out_path, aviso=None):
+def render_brand(data_path, tpl_path, out_path, aviso=None, tema=None):
     d = json.load(open(data_path))
     brand, acct = html.escape(d.get('brand', '')), html.escape(d.get('account', ''))
     if d.get('months'):
@@ -23,7 +23,7 @@ def render_brand(data_path, tpl_path, out_path, aviso=None):
     else:
         page = open(B('pendiente.html')).read().replace('__TOKENS__', TOKENS).replace('__AVISO__', html.escape(
             aviso or 'Estamos preparando el reporte de esta marca. Aparecerá aquí en cuanto se carguen sus datos.'))
-    page = page.replace('__BRAND__', brand).replace('__ACCOUNT__', acct)
+    page = page.replace('__BRAND__', brand).replace('__ACCOUNT__', acct).replace('__THEME__', js(tema or {}))
     open(out_path, 'w').write(page)
     print('ok', out_path, len(page), 'meses', len(d.get('months', {})))
     return d
@@ -44,7 +44,7 @@ def render_site():
     marcas, upd = [], None
     for b in cfg['marcas']:
         folder = os.path.join(ROOT, b['slug'])
-        d = render_brand(os.path.join(folder, 'data.json'), B('template.html'), os.path.join(folder, 'index.html'), b.get('aviso'))
+        d = render_brand(os.path.join(folder, 'data.json'), B('template.html'), os.path.join(folder, 'index.html'), b.get('aviso'), b.get('tema'))
         if d.get('months') and d.get('updated'): upd = upd or d['updated']
         marcas.append(dict(slug=b['slug'], nombre=b['nombre'], cuenta=b['cuenta'], aviso=b.get('aviso'), tema=b.get('tema', {}), ultimo=last_month(d)))
     page = open(B('portada.html')).read().replace('__TOKENS__', TOKENS).replace('__SITE__', js(dict(marcas=marcas, updated=upd)))

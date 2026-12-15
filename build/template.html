@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -104,6 +104,50 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--surface-2)}
 .hide{display:none!important}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.findings{grid-template-columns:1fr}h1{font-size:27px}.cr{grid-template-columns:1fr 80px}.cr .bar{grid-column:1/-1;order:3}.kpi .val{font-size:24px}}
+
+/* ===== Overview del mes ===== */
+.viz-root{--c1:#111;--c2:#FF9E1B}
+.ov-head{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:6px 0 18px;border-bottom:1px solid var(--border);margin-top:18px}
+.ov-brand{display:flex;align-items:center;gap:12px;padding-right:22px;border-right:1px solid var(--border)}
+.ov-brand .mk{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--c1),color-mix(in srgb,var(--c1) 70%,#000));display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+.ov-brand b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.ov-brand span{font-size:12px;color:var(--text-muted);font-weight:600}
+.ov-inv b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ov-inv span{font-size:12px;color:var(--text-muted);font-weight:600}
+.ov-title{margin-left:auto;font-size:13px;font-weight:700;color:var(--text-secondary);max-width:420px;text-align:right}
+.ov-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.ok{background:var(--surface-1);border:1px solid var(--border);border-radius:16px;padding:16px 18px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;min-height:128px;position:relative;overflow:hidden;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s,box-shadow .25s}
+.ok.in{opacity:1;transform:none}
+.ok:hover{box-shadow:0 10px 26px -14px rgba(0,0,0,.25)}
+.ok::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--k,var(--c1))}
+.ok .lab{font-size:13px;font-weight:700;color:var(--text-secondary);grid-column:1/-1}
+.ok .val{font-size:26px;min-width:0;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;grid-column:1;margin-top:4px;white-space:nowrap}
+.ok .dl{grid-column:1;font-size:12px;font-weight:700;margin-top:6px}
+.ok .nt{grid-column:1/-1;font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.35}
+.ok .mb{grid-column:2;grid-row:2/4;align-self:end;width:84px}
+.ok .mb svg{display:block;width:84px;height:46px;overflow:visible}
+.ok .mb .ml{display:flex;justify-content:space-between;font-size:9.5px;color:var(--text-muted);font-weight:600;margin-top:3px}
+.ov-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;margin-top:14px}
+.ov-grid .card{border-radius:16px}
+.ov-grid h3{margin:0;font-size:16px;font-weight:800}
+.ov-grid .s{font-size:13px;color:var(--text-secondary);margin:2px 0 12px;font-weight:600}
+.tot-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tot-chips span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--surface-2)}
+.tot-chips i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.conc{list-style:none;margin:0;padding:0}
+.conc li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--grid);font-size:13.5px;line-height:1.45;color:var(--text-secondary);opacity:0;transform:translateX(10px);transition:opacity .4s,transform .4s}
+.conc li.in{opacity:1;transform:none}
+.conc li:last-child{border-bottom:0}
+.conc li b{color:var(--text-primary)}
+.conc .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.conc .ic.i{background:color-mix(in srgb,var(--c1) 12%,#fff);color:var(--c1)}
+.conc .ic.a{background:#fdecec;color:#c62828}
+.conc .ic.s{background:color-mix(in srgb,var(--c2) 18%,#fff);color:color-mix(in srgb,var(--c2) 70%,#000)}
+.conc .h{display:block;font-weight:800;color:var(--text-primary);margin-bottom:2px}
+.view-month-on header{display:none}
+@media (max-width:980px){.ov-kpis{grid-template-columns:repeat(2,1fr)}.ov-grid{grid-template-columns:1fr}.ov-title{margin-left:0;text-align:left}}
+@media (max-width:520px){.ov-kpis{grid-template-columns:1fr}.ov-brand{border-right:0}}
+@media (prefers-reduced-motion:reduce){.ok,.conc li{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -149,10 +193,17 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);font-
 
 <!-- ======== VISTA MENSUAL ======== -->
 <div id="view-month">
- <section>
-  <h2>Indicadores principales</h2>
-  <p class="sub" id="msub"></p>
-  <div class="kpis" id="kpis"></div>
+ <section id="ov" style="margin-top:8px">
+  <div class="ov-head">
+   <div class="ov-brand"><div class="mk" id="ov-mk"></div><div><b id="ov-name"></b><span id="ov-acct"></span></div></div>
+   <div class="ov-inv"><b id="ov-inv"></b><span id="ov-per"></span></div>
+   <div class="ov-title" id="ov-title"></div>
+  </div>
+  <div class="ov-kpis" id="ov-kpis"></div>
+  <div class="ov-grid">
+   <div class="card"><h3>Leads y mensajes por día</h3><p class="s" id="ov-day-sub"></p><div class="tot-chips" id="ov-chips"></div><div class="chart" id="ch-daybars"></div></div>
+   <div class="card"><h3>Conclusiones</h3><p class="s">Lectura rápida del mes</p><ul class="conc" id="ov-conc"></ul></div>
+  </div>
  </section>
  <section id="sec-day">
   <h2 id="day-title">Rendimiento del último día</h2>
@@ -169,15 +220,9 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);font-
   <p class="sub">Pasa el cursor por los gráficos para ver el valor de cada día.</p>
   <div class="grid2">
    <div class="card"><p class="ctitle">Impresiones y alcance por día</p><div class="legend"><span><i class="sw line" style="background:var(--s1)"></i>Impresiones</span><span><i class="sw line" style="background:var(--s2)"></i>Alcance diario</span></div><div class="chart" id="ch-del"></div></div>
-   <div class="card"><p class="ctitle">Leads y conversaciones por día</p><div class="legend"><span><i class="sw line" style="background:var(--s1)"></i>Leads (formulario)</span><span><i class="sw line" style="background:var(--s2)"></i>Conversaciones WhatsApp</span></div><div class="chart" id="ch-res"></div></div>
    <div class="card"><p class="ctitle">Inversión por día</p><div class="legend"><span><i class="sw line" style="background:var(--s1)"></i>Inversión (Bs)</span></div><div class="chart" id="ch-spend"></div></div>
    <div class="card"><p class="ctitle">CPM por día</p><div class="legend"><span><i class="sw line" style="background:var(--s1)"></i>Costo por mil impresiones (Bs)</span></div><div class="chart" id="ch-eng"></div></div>
   </div>
- </section>
- <section>
-  <h2>Hallazgos clave</h2>
-  <p class="sub">Lo más importante del mes, con las cifras que lo sustentan.</p>
-  <div class="findings" id="findings"></div>
  </section>
  <section>
   <h2>Resultados por campaña</h2>
@@ -241,6 +286,10 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);font-
 <script>
 const DATA = __DATA__;
 const BRAND = DATA.brand || 'Hidalgo Tours', ACCT = DATA.account || '';
+const THEME = __THEME__;
+if(THEME.c1) document.querySelector('.viz-root').style.setProperty('--c1', THEME.c1);
+if(THEME.c2) document.querySelector('.viz-root').style.setProperty('--c2', THEME.c2);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
 const MN = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const MS = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -414,19 +463,8 @@ function renderMonth(k){
   const pref = part ? (Pc ? `los mismos días de ${mName(pk)}` : '') : (pk? mName(pk) : '');
   $('#lede').innerHTML = M.lede || `${part?`Del 1 al ${lastDay} de ${nm} (mes en curso)`:`En ${nm}`} se invirtieron <b>${bs(D.spend,0)}</b>${P?` (${chg(P.spend,D.spend)>=0?'+':'−'}${nf(Math.abs(chg(P.spend,D.spend)),0)}% vs. ${pref})`:''} y la pauta alcanzó a <b>${nf(D.reach)}</b> cuentas únicas. Generó <b>${nf(D.lead)} leads</b> por formulario y <b>${nf(D.conv)} conversaciones</b> de WhatsApp.`;
   $('#chips').innerHTML = [`Periodo: 1–${lastDay} ${MS[+k.slice(5)-1].toLowerCase()} ${k.slice(0,4)}${part?' · mes en curso':''}`,`Cuenta: ${ACCT}`,`${nCamp} campañas con inversión`,'Montos en bolivianos (Bs)'].map(c=>`<span class="chip">${c}</span>`).join('');
-  $('#msub').textContent = part ? `Total de la cuenta del 1 al ${lastDay} de ${nm}.${P?` Debajo de cada indicador, la variación contra los mismos días de ${mName(pk)} (1–${+M.cmpPrev.until.slice(8)}).`:''}` : (P ? `Total de la cuenta en ${nm}. Debajo de cada indicador, la variación contra ${mName(pk)}.` : `Total de la cuenta en ${nm}.`);
   renderDay(k);
-  const dd=(a,b,g)=>deltaHtml(P?chg(a,b):null,g,ref);
-  $('#kpis').innerHTML = [
-    kpiCard('Alcance único', nf(D.reach), 'cuentas alcanzadas en el mes', dd(P&&P.reach,D.reach,true)),
-    kpiCard('Frecuencia', nf(D.freq,2), 'veces que cada cuenta vio la pauta', dd(P&&P.freq,D.freq,null)),
-    kpiCard('Impresiones', short(D.imp), nf(D.imp)+' impresiones', dd(P&&P.imp,D.imp,true)),
-    kpiCard('Inversión', bs(D.spend,0), 'CPM de '+bs(D.cpm), dd(P&&P.spend,D.spend,null)),
-    kpiCard('Interacciones', short(D.eng), pct(D.engR)+' de las impresiones', dd(P&&P.eng,D.eng,true)),
-    kpiCard('Reproducciones', short(D.thru), 'ThruPlays: vistas de 15 s o completas', dd(P&&P.thru,D.thru,true)),
-    kpiCard('Leads', nf(D.lead), D.cpl!=null? bs(D.cpl)+' por lead en campañas de formulario':'sin campañas de formulario', dd(P&&P.lead,D.lead,true)),
-    kpiCard('Conversaciones', nf(D.conv), D.cpc!=null? bs(D.cpc)+' por conversación en campañas de WhatsApp':'sin campañas de WhatsApp', dd(P&&P.conv,D.conv,true)),
-  ].join('');
+  renderOverview(k, P, ref, part, lastDay);
   // comparison
   $('#cmp-title').textContent = part ? (P ? `${cap(nm)} (1–${lastDay}) vs. ${mName(pk)} (1–${+M.cmpPrev.until.slice(8)})` : `${cap(nm)} (1–${lastDay})`) : (P ? `${cap(nm)} vs. ${mName(pk)}` : `${cap(nm)}`);
   $('#cmp-sub').textContent = part ? 'El mes todavía no cierra: la referencia son los mismos días del mes anterior. El estado indica si el cambio va en la dirección deseada.' : 'La referencia es el mes anterior. El estado indica si el cambio va en la dirección deseada.';
@@ -439,12 +477,8 @@ function renderMonth(k){
   // daily
   const dl=M.daily||[]; const lbl=dl.map(d=>String(d.d)); const tt=j=>`${dl[j].d} de ${nm}`;
   lineChart('#ch-del',[{n:'Impresiones',c:'--s1',v:dl.map(d=>d.imp)},{n:'Alcance diario',c:'--s2',v:dl.map(d=>d.reach)}],lbl,{tipTitle:tt});
-  lineChart('#ch-res',[{n:'Leads',c:'--s1',v:dl.map(d=>d.lead)},{n:'Conversaciones',c:'--s2',v:dl.map(d=>d.conv)}],lbl,{tipTitle:tt});
   lineChart('#ch-spend',[{n:'Inversión',c:'--s1',v:dl.map(d=>d.spend),fmt:v=>bs(v)}],lbl,{tipTitle:tt,money:true});
   lineChart('#ch-eng',[{n:'CPM',c:'--s1',v:dl.map(d=>d.imp?d.spend/d.imp*1000:null),fmt:v=>bs(v)}],lbl,{tipTitle:tt,money:true});
-  // findings
-  const F = M.findings && M.findings.length ? M.findings : autoMonth(k);
-  $('#findings').innerHTML = F.map(f=>`<div class="card finding${f.alert?' alert':''}"><h3>${f.alert?'<span class="down-bad">⚠</span> ':''}${f.h}</h3><p>${f.p}</p></div>`).join('');
   renderCamps(k);
   // platforms
   const PL=(M.plat||[]).filter(p=>p.imp>0); const pImp=sum(PL,'imp'), pSp=sum(PL,'spend');
@@ -478,6 +512,79 @@ function renderMonth(k){
   $('#daily').innerHTML = '<thead><tr><th>Fecha</th><th class="n">Alcance</th><th class="n">Impresiones</th><th class="n">Interacciones</th><th class="n">Tasa int.</th><th class="n">ThruPlays</th><th class="n">Leads</th><th class="n">Conv.</th><th class="n">Inversión</th><th class="n">CPM</th></tr></thead><tbody>' +
     dl.map(d=>`<tr><td>${String(d.d).padStart(2,'0')}/${k.slice(5)}</td><td class="n">${nf(d.reach)}</td><td class="n">${nf(d.imp)}</td><td class="n">${nf(d.eng)}</td><td class="n">${d.imp?pct(d.eng/d.imp*100):'—'}</td><td class="n">${nf(d.thru)}</td><td class="n">${nf(d.lead)}</td><td class="n">${nf(d.conv)}</td><td class="n">${bs(d.spend)}</td><td class="n">${d.imp?bs(d.spend/d.imp*1000):'—'}</td></tr>`).join('') +
     `<tr><td><b>Total</b></td><td class="n"><b>${nf(D.reach)}*</b></td><td class="n"><b>${nf(D.imp)}</b></td><td class="n"><b>${nf(D.eng)}</b></td><td class="n"><b>${pct(D.engR)}</b></td><td class="n"><b>${nf(D.thru)}</b></td><td class="n"><b>${nf(D.lead)}</b></td><td class="n"><b>${nf(D.conv)}</b></td><td class="n"><b>${bs(D.spend)}</b></td><td class="n"><b>${bs(D.cpm)}</b></td></tr></tbody>`;
+}
+
+// ===== Overview del mes =====
+function countTo(el, to, fmt, ms=1100){
+  if(REDUCE||to==null||isNaN(to)){ el.textContent=fmt(to); return; }
+  const t0=performance.now(); const step=t=>{ const p=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-p,3); el.textContent=fmt(to*e); if(p<1) requestAnimationFrame(step); else el.textContent=fmt(to); }; requestAnimationFrame(step);
+}
+function miniBars(k, get){
+  const i=KEYS.indexOf(k), ks=KEYS.slice(Math.max(0,i-5), i+1); const v=ks.map(m=>get(DV[m])); const max=Math.max(1e-9,...v.filter(x=>x!=null));
+  const W=84,H=46,n=ks.length,bw=W/n*0.62,gap=W/n;
+  const bars=ks.map((m,j)=>{ const h=v[j]==null?2:Math.max(3,v[j]/max*(H-2)); const x=j*gap+(gap-bw)/2; const cur=j===n-1;
+    return `<rect x="${x.toFixed(1)}" y="${(H-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2.5" fill="${cur?'var(--k,var(--c1))':'color-mix(in srgb,var(--k,var(--c1)) 25%,#fff)'}"><title>${cap(mName(m))}: ${v[j]==null?'—':nf(v[j],v[j]<100?2:0)}</title></rect>`; }).join('');
+  return `<div class="mb"><svg viewBox="0 0 ${W} ${H}">${bars}</svg><div class="ml"><span>${mShort(ks[0]).toLowerCase()}</span><span>${mShort(k).toLowerCase()}</span></div></div>`;
+}
+function renderOverview(k, P, ref, part, lastDay){
+  const M=DATA.months[k], D=DV[k], nm=mName(k);
+  $('#ov-mk').textContent = BRAND.trim().charAt(0).toUpperCase();
+  $('#ov-name').textContent = BRAND; $('#ov-acct').textContent = 'Meta Ads · cuenta '+ACCT;
+  $('#ov-per').textContent = 'inversión · '+(part?`1–${lastDay} de ${nm} (en curso)`:`${nm} ${k.slice(0,4)}`);
+  $('#ov-title').textContent = M.title || '';
+  countTo($('#ov-inv'), D.spend, v=>bs(v));
+  const dl=(a,b,good)=>{ if(!P||a==null||b==null) return `<div class="dl neutral">${P?'—':'sin mes anterior'}</div>`; const d=chg(a,b); if(d==null) return '<div class="dl neutral">—</div>';
+    const cls=good===null?'neutral':((d>=0)===good?'up-good':'down-bad'); return `<div class="dl ${cls}">${d>=0?'▲':'▼'} ${nf(Math.abs(d),1)}% vs. ${ref}</div>`; };
+  const ctr=D.imp?D.clk/D.imp*100:null, cpcl=D.clk?D.spend/D.clk:null;
+  const K=[
+    {l:'Inversión', v:D.spend, f:v=>bs(v,0), g:null, get:x=>x.spend, n:`CPM de ${bs(D.cpm)}`},
+    {l:'Leads de formulario', v:D.lead, f:v=>nf(v), g:true, get:x=>x.lead, n:D.cpl!=null?`${bs(D.cpl)} por lead`:'sin campañas de formulario', c:'var(--c1)'},
+    {l:'Conversaciones WhatsApp', v:D.conv, f:v=>nf(v), g:true, get:x=>x.conv, n:D.cpc!=null?`${bs(D.cpc)} por conversación`:'sin campañas de mensajes', c:'var(--c2)'},
+    {l:'Alcance', v:D.reach, f:v=>nf(v), g:true, get:x=>x.reach, n:`Frecuencia ${nf(D.freq,2)}`},
+    {l:'Costo por lead', v:D.cpl, f:v=>bs(v), g:false, get:x=>x.cpl, n:'campañas de formulario', c:'var(--c1)', key:'cpl'},
+    {l:'Costo por conversación', v:D.cpc, f:v=>bs(v), g:false, get:x=>x.cpc, n:'campañas de mensajes', c:'var(--c2)', key:'cpc'},
+    {l:'Clics en el enlace', v:D.clk, f:v=>nf(v), g:true, get:x=>x.clk, n:`CTR ${ctr==null?'—':pct(ctr,2)} · CPC ${bs(cpcl,2)}`},
+    {l:'Impresiones', v:D.imp, f:v=>nf(v), g:true, get:x=>x.imp, n:`CPM de ${bs(D.cpm)}`},
+  ];
+  const pv={ 'Inversión':'spend','Leads de formulario':'lead','Conversaciones WhatsApp':'conv','Alcance':'reach','Costo por lead':'cpl','Costo por conversación':'cpc','Clics en el enlace':'clk','Impresiones':'imp' };
+  $('#ov-kpis').innerHTML = K.map((x,j)=>`<div class="ok" style="${x.c?'--k:'+x.c:''}"><div class="lab">${x.l}</div><div class="val" data-j="${j}">${x.v==null?'—':x.f(REDUCE?x.v:0)}</div>${dl(P&&P[pv[x.l]],x.v,x.g)}${miniBars(k,x.get)}<div class="nt">${x.n}</div></div>`).join('');
+  const cards=[...document.querySelectorAll('#ov-kpis .ok')];
+  cards.forEach((c,j)=>setTimeout(()=>{ c.classList.add('in'); const x=K[j]; if(x.v!=null) countTo(c.querySelector('.val'), x.v, x.f); }, REDUCE?0:j*60));
+  // ---- barras diarias apiladas: leads + conversaciones ----
+  const days=M.daily||[];
+  const tl=sum(days,'lead'), tc=sum(days,'conv'); const best=days.reduce((a,b)=>(b.lead+b.conv)>(a?a.lead+a.conv:-1)?b:a,null);
+  $('#ov-day-sub').textContent = days.length ? `Promedio de ${nf((tl+tc)/days.length,0)} por día · mejor día: ${best.d} de ${nm} (${nf(best.lead+best.conv)})` : 'Sin datos diarios';
+  $('#ov-chips').innerHTML = `<span><i style="background:var(--c1)"></i>Leads de formulario: ${nf(tl)}</span><span><i style="background:var(--c2)"></i>Conversaciones WhatsApp: ${nf(tc)}</span>`;
+  stackBars('#ch-daybars', days, nm);
+  // ---- conclusiones ----
+  const F = M.findings && M.findings.length ? M.findings : autoMonth(k);
+  $('#ov-conc').innerHTML = F.slice(0,5).map((f,j)=>{ const star=/mejor|récord|record|pico/i.test(f.h)&&!f.alert; const cls=f.alert?'a':(star?'s':'i');
+    return `<li><span class="ic ${cls}">${f.alert?'!':(star?'★':'i')}</span><div><span class="h">${f.h}</span>${f.p}</div></li>`; }).join('');
+  [...document.querySelectorAll('#ov-conc li')].forEach((li,j)=>setTimeout(()=>li.classList.add('in'), REDUCE?0:250+j*110));
+}
+function stackBars(id, days, nm){
+  const host=$(id); host.innerHTML=''; if(!days.length) return;
+  const W=Math.max(300,host.clientWidth), H=300, m={l:40,r:8,t:10,b:24};
+  const svg=svgEl('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Leads y conversaciones por día'}); host.appendChild(svg);
+  const max=Math.max(1,...days.map(d=>d.lead+d.conv)); const step=niceStep(max/4); const top=Math.ceil(max/step)*step;
+  const y=v=>H-m.b-v/top*(H-m.t-m.b); const n=days.length, slot=(W-m.l-m.r)/n, bw=Math.max(3,Math.min(18,slot*0.68));
+  for(let v=0; v<=top+1e-9; v+=step){ svg.appendChild(svgEl('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:css('--grid'),'stroke-width':1})); const t=svgEl('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:css('--text-muted')}); t.textContent=short(v); svg.appendChild(t); }
+  const c1=getComputedStyle(host).getPropertyValue('--c1').trim()||'#111', c2=getComputedStyle(host).getPropertyValue('--c2').trim()||'#FF9E1B';
+  const tip=tipFor(host); const groups=[];
+  days.forEach((d,i)=>{ const cx=m.l+slot*i+slot/2, x=cx-bw/2;
+    const g=svgEl('g',{}); svg.appendChild(g);
+    const hl=y(0)-y(d.lead), hc=y(d.lead)-y(d.lead+d.conv);
+    const r1=svgEl('rect',{x,y:y(d.lead),width:bw,height:Math.max(0,hl),fill:c1});
+    const r2=svgEl('rect',{x,y:y(d.lead+d.conv),width:bw,height:Math.max(0,hc),fill:c2,rx:Math.min(3,bw/3)});
+    g.appendChild(r1); g.appendChild(r2);
+    if(!REDUCE){ g.style.transformOrigin=`${cx}px ${y(0)}px`; g.style.transform='scaleY(0)'; g.style.transition=`transform .7s cubic-bezier(.2,.8,.2,1) ${i*18}ms`; groups.push(g); }
+    if(i%5===0||i===n-1){ const t=svgEl('text',{x:cx,y:H-6,'text-anchor':'middle','font-size':11,fill:css('--text-muted')}); t.textContent=d.d; svg.appendChild(t); }
+    const hit=svgEl('rect',{x:m.l+slot*i,y:m.t,width:slot,height:H-m.t-m.b,fill:'transparent'}); svg.appendChild(hit);
+    hit.addEventListener('mousemove',e=>{ const hr=host.getBoundingClientRect(); r1.setAttribute('opacity',.8); r2.setAttribute('opacity',.8);
+      tip.show(`<div class="t">${d.d} de ${nm}</div><div class="r"><i class="sw" style="background:${c1}"></i>Leads<b>${nf(d.lead)}</b></div><div class="r"><i class="sw" style="background:${c2}"></i>Conversaciones<b>${nf(d.conv)}</b></div><div class="r">Total<b>${nf(d.lead+d.conv)}</b></div><div class="r">Inversión<b>${bs(d.spend)}</b></div>`, e.clientX-hr.left, e.clientY-hr.top); });
+    hit.addEventListener('mouseleave',()=>{ r1.removeAttribute('opacity'); r2.removeAttribute('opacity'); tip.hide(); });
+  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>groups.forEach(g=>g.style.transform='scaleY(1)')));
 }
 function renderDay(k){
   const M=DATA.months[k], dl=M.daily||[]; const sec=$('#sec-day');
@@ -536,6 +643,7 @@ function route(){
   if(k!=='year' && !DATA.months[k]) k=KEYS[KEYS.length-1];
   nav(k);
   $('#view-year').classList.toggle('hide', k!=='year'); $('#view-month').classList.toggle('hide', k==='year');
+  document.querySelector('.viz-root').classList.toggle('view-month-on', k!=='year');
   document.title = k==='year' ? `Reporte Meta Ads · ${BRAND} · Año ${YEAR}` : `Reporte Meta Ads · ${BRAND} · ${cap(mName(k))} ${k.slice(0,4)}`;
   if(k==='year') renderYear(); else renderMonth(k);
   window.__cur=k;

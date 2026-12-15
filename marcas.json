@@ -11,7 +11,9 @@
     "bg2": "#2b2b2a",
     "ink": "#FFFFFF",
     "accent": "#FF9E1B",
-    "font": "Poppins"
+    "font": "Poppins",
+    "c1": "#000000",
+    "c2": "#FF9E1B"
    }
   },
   {
@@ -24,7 +26,9 @@
     "bg2": "#921E30",
     "ink": "#FFFFFF",
     "accent": "#AEA06C",
-    "font": "Cormorant Garamond"
+    "font": "Cormorant Garamond",
+    "c1": "#921E30",
+    "c2": "#AEA06C"
    }
   },
   {
@@ -37,7 +41,9 @@
     "bg2": "#004A4B",
     "ink": "#FFFFFF",
     "accent": "#CFD550",
-    "font": "Raleway"
+    "font": "Raleway",
+    "c1": "#006763",
+    "c2": "#DC354D"
    }
   },
   {
@@ -50,7 +56,9 @@
     "bg2": "#3a2219",
     "ink": "#FFFFFF",
     "accent": "#E47113",
-    "font": "Poppins"
+    "font": "Poppins",
+    "c1": "#553528",
+    "c2": "#E47113"
    }
   },
   {
@@ -64,7 +72,9 @@
     "bg2": "#074F71",
     "ink": "#FFFFFF",
     "accent": "#3D87CB",
-    "font": "Exo 2"
+    "font": "Exo 2",
+    "c1": "#165C7D",
+    "c2": "#9E652E"
    }
   },
   {
@@ -77,7 +87,9 @@
     "bg2": "#921E30",
     "ink": "#FFFFFF",
     "accent": "#FFFFFF",
-    "font": "Cormorant Garamond"
+    "font": "Cormorant Garamond",
+    "c1": "#DA242C",
+    "c2": "#25282A"
    }
   }
  ]
