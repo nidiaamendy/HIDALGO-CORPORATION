@@ -327,34 +327,13 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:44px;bor
  </section>
  <section id="sec-top">
   <h2>Los mejores anuncios del mes</h2>
-  <p class="sub" id="top-sub">Top 3 de la cuenta: los anuncios con el menor costo por resultado frente al promedio de la cuenta, entre los de mayor entrega.</p>
+  <p class="sub" id="top-sub">Top 3 de la cuenta: los anuncios que más leads y conversaciones generaron con un costo por resultado bajo frente al promedio de la cuenta.</p>
   <div class="top3" id="top3"></div>
  </section>
  <section id="sec-day">
   <h2 id="day-title">Rendimiento del último día</h2>
   <p class="sub" id="day-sub"></p>
   <div class="kpis" id="day-kpis"></div>
- </section>
- <section>
-  <h2 id="cmp-title"></h2>
-  <p class="sub" id="cmp-sub">La referencia es el mes anterior. El estado indica si el cambio va en la dirección deseada.</p>
-  <div class="card tblwrap"><table id="cmp"></table></div>
- </section>
- <section>
-  <h2>Entrega diaria</h2>
-  <p class="sub">Pasa el cursor por los gráficos para ver el valor de cada día.</p>
-  <div class="grid2">
-   <div class="card"><p class="ctitle">Impresiones y alcance por día</p><div class="legend"><span><i class="sw line" style="background:var(--s1)"></i>Impresiones</span><span><i class="sw line" style="background:var(--s2)"></i>Alcance diario</span></div><div class="chart" id="ch-del"></div></div>
-   <div class="card"><p class="ctitle">Inversión por día</p><div class="legend"><span><i class="sw line" style="background:var(--s1)"></i>Inversión (Bs)</span></div><div class="chart" id="ch-spend"></div></div>
-   <div class="card"><p class="ctitle">CPM por día</p><div class="legend"><span><i class="sw line" style="background:var(--s1)"></i>Costo por mil impresiones (Bs)</span></div><div class="chart" id="ch-eng"></div></div>
-  </div>
- </section>
- <section>
-  <h2>Resultados por campaña</h2>
-  <p class="sub">Cada campaña se mide con el resultado para el que optimiza. Filtra por objetivo.</p>
-  <div class="seg" id="objseg"></div>
-  <div class="card" style="margin-bottom:16px"><p class="ctitle">Participación en la inversión</p><div class="chart" id="ch-camp"></div></div>
-  <div class="card tblwrap"><table id="camps" style="font-size:13px"></table></div>
  </section>
  <section>
   <h2>Ubicaciones</h2>
@@ -370,14 +349,6 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:44px;bor
   <div class="grid2">
    <div class="card"><p class="ctitle">Por género</p><div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Mujeres</span><span><i class="sw" style="background:var(--s2)"></i>Hombres</span></div><div class="chart" id="ch-gen"></div></div>
    <div class="card"><p class="ctitle">Alcance por edad</p><div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Mujeres</span><span><i class="sw" style="background:var(--s2)"></i>Hombres</span></div><div class="chart" id="ch-age"></div></div>
-  </div>
- </section>
- <section>
-  <h2>Alcance por país</h2>
-  <p class="sub">Los países con menos de 50.000 cuentas alcanzadas se agrupan en “Resto”.</p>
-  <div class="grid2">
-   <div class="card"><p class="ctitle">Alcance por país</p><div class="chart" id="ch-ctry"></div></div>
-   <div class="card tblwrap"><table id="ctry"></table></div>
   </div>
  </section>
  <section>
@@ -600,21 +571,7 @@ function renderMonth(k){
   renderDay(k);
   renderOverview(k, P, ref, part, lastDay);
   renderTop(k);
-  // comparison
-  $('#cmp-title').textContent = part ? (P ? `${cap(nm)} (1–${lastDay}) vs. ${mName(pk)} (1–${+M.cmpPrev.until.slice(8)})` : `${cap(nm)} (1–${lastDay})`) : (P ? `${cap(nm)} vs. ${mName(pk)}` : `${cap(nm)}`);
-  $('#cmp-sub').textContent = part ? 'El mes todavía no cierra: la referencia son los mismos días del mes anterior. El estado indica si el cambio va en la dirección deseada.' : 'La referencia es el mes anterior. El estado indica si el cambio va en la dirección deseada.';
-  const colA = part ? `${cap(mName(pk))} 1–${P?+M.cmpPrev.until.slice(8):''}` : (pk?cap(mName(pk)):''), colB = part ? `${cap(nm)} 1–${lastDay}` : cap(nm);
-  const rows = [['Inversión','spend',v=>bs(v,0),null],['Alcance único','reach',nf,true],['Impresiones','imp',nf,true],['Frecuencia','freq',v=>nf(v,2),null],['CPM','cpm',v=>bs(v),false],['Interacciones','eng',nf,true],['Tasa de interacción','engR',v=>pct(v,2),true],['ThruPlays','thru',nf,true],['Clics en el enlace','clk',nf,true],['Leads (formulario)','lead',nf,true],['Costo por lead','cpl',v=>bs(v),false],['Conversaciones WhatsApp','conv',nf,true],['Costo por conversación','cpc',v=>bs(v),false]];
-  $('#cmp').innerHTML = `<thead><tr><th>Indicador</th>${P?`<th class="n">${colA}</th>`:''}<th class="n">${colB}</th>${P?'<th class="n">Variación</th><th>Estado</th>':''}</tr></thead><tbody>` +
-   rows.map(([l,key,f,g])=>{ const a=P?P[key]:null, b=D[key]; const d=(a!=null&&b!=null)?chg(a,b):null; let st='';
-     if(P){ if(d==null) st='<span class="status neutral">—</span>'; else if(g===null) st='<span class="status neutral">● Referencia</span>'; else if(Math.abs(d)<3) st='<span class="status neutral">● Estable</span>'; else if((d>0)===g) st='<span class="status up-good">✓ Mejora</span>'; else st='<span class="status down-bad">✕ Empeora</span>'; }
-     return `<tr><td>${l}</td>${P?`<td class="n">${f(a)}</td>`:''}<td class="n"><b>${f(b)}</b></td>${P?`<td class="n">${d==null?'—':(d>=0?'+':'−')+nf(Math.abs(d),1)+'%'}</td><td>${st}</td>`:''}</tr>`; }).join('') + '</tbody>';
-  // daily
-  const dl=M.daily||[]; const lbl=dl.map(d=>String(d.d)); const tt=j=>`${dl[j].d} de ${nm}`;
-  lineChart('#ch-del',[{n:'Impresiones',c:'--s1',v:dl.map(d=>d.imp)},{n:'Alcance diario',c:'--s2',v:dl.map(d=>d.reach)}],lbl,{tipTitle:tt});
-  lineChart('#ch-spend',[{n:'Inversión',c:'--s1',v:dl.map(d=>d.spend),fmt:v=>bs(v)}],lbl,{tipTitle:tt,money:true});
-  lineChart('#ch-eng',[{n:'CPM',c:'--s1',v:dl.map(d=>d.imp?d.spend/d.imp*1000:null),fmt:v=>bs(v)}],lbl,{tipTitle:tt,money:true});
-  renderCamps(k);
+  const dl=M.daily||[];
   // platforms
   const PL=(M.plat||[]).filter(p=>p.imp>0); const pImp=sum(PL,'imp'), pSp=sum(PL,'spend');
   hbars('#ch-plat', PL.filter(p=>p.imp/pImp>0.001).slice(0,5), [{c:'--s1',get:p=>p.imp/pImp*100,fmt:v=>pct(v)},{c:'--s2',get:p=>p.spend/pSp*100,fmt:v=>pct(v)}], {label:p=>p.p, lw:120, max:100, tip:p=>`<div class="r">Impresiones<b>${nf(p.imp)}</b></div><div class="r">Inversión<b>${bs(p.spend)}</b></div><div class="r">CPM<b>${bs(p.spend/p.imp*1000)}</b></div>`});
@@ -627,12 +584,6 @@ function renderMonth(k){
   const ages=['18-24','25-34','35-44','45-54','55-64','65+'];
   const A=ages.map(a=>({a, f:AG.find(x=>x.age===a&&x.g==='female')||{reach:0,lead:0,conv:0}, m:AG.find(x=>x.age===a&&x.g==='male')||{reach:0,lead:0,conv:0}}));
   hbars('#ch-age', A, [{c:'--s1',get:a=>a.f.reach,fmt:short},{c:'--s2',get:a=>a.m.reach,fmt:short}], {label:a=>a.a+' años', lw:80, tip:a=>`<div class="r"><i class="sw" style="background:${css('--s1')}"></i>Mujeres<b>${nf(a.f.reach)}</b></div><div class="r"><i class="sw" style="background:${css('--s2')}"></i>Hombres<b>${nf(a.m.reach)}</b></div><div class="r">Leads<b>${nf(a.f.lead+a.m.lead)}</b></div><div class="r">Conversaciones<b>${nf(a.f.conv+a.m.conv)}</b></div>`});
-  // countries
-  const C=M.ctry||[]; const big=C.filter(c=>c.reach>=50000), rest=C.filter(c=>c.reach<50000);
-  const CT=[...big]; if(rest.length) CT.push({c:`Resto (${rest.length})`, reach:sum(rest,'reach'), spend:sum(rest,'spend'), lead:sum(rest,'lead'), conv:sum(rest,'conv')});
-  hbars('#ch-ctry', CT, [{c:'--s1',get:c=>c.reach,fmt:short}], {label:c=>c.c, lw:120, tip:c=>`<div class="r">Alcance<b>${nf(c.reach)}</b></div><div class="r">Inversión<b>${bs(c.spend)}</b></div><div class="r">Leads<b>${nf(c.lead)}</b></div><div class="r">Conversaciones<b>${nf(c.conv)}</b></div>`});
-  $('#ctry').innerHTML = '<thead><tr><th>País</th><th class="n">Inversión</th><th class="n">% inv.</th><th class="n">Leads</th><th class="n">Conv.</th></tr></thead><tbody>' +
-    CT.map(c=>`<tr><td>${c.c}</td><td class="n">${bs(c.spend,0)}</td><td class="n">${pct(c.spend/D.spend*100)}</td><td class="n">${nf(c.lead)}</td><td class="n">${nf(c.conv)}</td></tr>`).join('') + '</tbody>';
   // creatives
   const PC={'Facebook':'--s1','Instagram':'--s2','WhatsApp':'--s3','Threads':'--s4','Audience Network':'--s5','Messenger':'--s6'};
   const used=new Set((M.ads||[]).flatMap(a=>Object.keys(a.plat)));
@@ -794,8 +745,8 @@ function renderTop(k){
   const ads=(M.ads||[]).filter(a=>(a.rtype==='Leads'||a.rtype==='Conversaciones')&&a.results>0&&a.spend>0);
   const T={Leads:{res:sum(D.leadCamps,'results'),cpr:D.cpl}, Conversaciones:{res:sum(D.convCamps,'results'),cpr:D.cpc}};
   let C=ads.filter(a=>T[a.rtype].res && a.results>=Math.max(10,T[a.rtype].res*0.03)).map(a=>({...a, cpr:a.spend/a.results, eff:T[a.rtype].cpr?T[a.rtype].cpr/(a.spend/a.results):1}));
-  C.sort((a,b)=>b.eff-a.eff); C=C.slice(0,3);
-  if(C.length<3){ const ids=new Set(C.map(a=>a.name+a.camp)); const extra=ads.filter(a=>!ids.has(a.name+a.camp)&&a.results>=3).map(a=>({...a, cpr:a.spend/a.results, eff:T[a.rtype].cpr?T[a.rtype].cpr/(a.spend/a.results):1})).sort((a,b)=>b.eff-a.eff); C=C.concat(extra.slice(0,3-C.length)); }
+  C.forEach(a=>a.score=a.results*a.eff); C.sort((a,b)=>((b.eff>=1)-(a.eff>=1))||(b.score-a.score)); C=C.slice(0,3);
+  if(C.length<3){ const ids=new Set(C.map(a=>a.name+a.camp)); const extra=ads.filter(a=>!ids.has(a.name+a.camp)&&a.results>=3).map(a=>({...a, cpr:a.spend/a.results, eff:T[a.rtype].cpr?T[a.rtype].cpr/(a.spend/a.results):1})).map(a=>({...a,score:a.results*a.eff})).sort((a,b)=>b.score-a.score); C=C.concat(extra.slice(0,3-C.length)); }
   if(!C.length){ host.innerHTML='<p class="sub">Este mes no hay anuncios con suficientes leads o conversaciones para comparar.</p>'; return; }
   const sec=$('#sec-top'); sec.classList.remove('hide');
   host.innerHTML=C.map((a,i)=>{ const isL=a.rtype==='Leads', ref=T[a.rtype], pz=PIEZAS&&a.id?PIEZAS[a.id]:null;
