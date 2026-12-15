@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/logos/hidalgo-corporation.png">
 <meta name="robots" content="noindex, nofollow">
 <title>Reporte Meta Ads · __BRAND__</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +28,7 @@ body{margin:0;min-height:100vh;background:var(--pbg,color-mix(in srgb,var(--b1) 
 .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8F8B83;font-weight:700}
 h1{font-size:40px;line-height:1.1;margin:10px 0 18px;font-weight:800;letter-spacing:-.02em}
 .mk{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#000));display:grid;place-items:center;font-weight:800;font-size:22px;color:#0b0b0b;margin-bottom:18px}
+.mki{height:70px;margin-bottom:18px}.mki img{height:100%;width:auto;display:block}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent);padding:5px 11px;border-radius:999px}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--ac);animation:ping 1.8s ease-out infinite}
 .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:22px 24px;max-width:640px;margin-top:22px}
@@ -70,7 +72,7 @@ const r=document.documentElement;
 if(THEME.bg) r.style.setProperty('--b1',THEME.bg); if(THEME.pbg) r.style.setProperty('--pbg',THEME.pbg);
 if(THEME.accent) r.style.setProperty('--ac',THEME.accent);
 if(THEME.font){ document.getElementById('brandfont').href='https://fonts.googleapis.com/css2?family='+THEME.font.replace(/ /g,'+')+':wght@400;600;700;800&display=swap'; r.style.setProperty('--fh',`'${THEME.font}'`); }
-document.getElementById('mk').textContent='__BRAND__'.trim().charAt(0);
+(function(){ const m=document.getElementById('mk'); const im=new Image(); im.alt='__BRAND__'; im.onload=()=>{ m.className='mki'; m.textContent=''; m.appendChild(im); }; im.onerror=()=>{ m.textContent='__BRAND__'.trim().charAt(0); }; im.src='../assets/logos/'+'__SLUG__.png'; })();
 </script>
 </body>
 </html>

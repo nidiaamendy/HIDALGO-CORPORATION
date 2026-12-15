@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/logos/hidalgo-corporation.png">
 <meta name="robots" content="noindex, nofollow">
 <title>Reportes Meta Ads · Hidalgo Corporation</title>
 <script>
@@ -28,7 +29,9 @@ a{color:inherit}
 .wordmark .iso{width:34px;height:34px}
 .wordmark b{font-weight:800;letter-spacing:.22em;font-size:13px;color:var(--hc-black)}
 .wordmark span{display:block;font-size:10px;letter-spacing:.32em;color:var(--hc-orange-ink);font-weight:700;margin-top:2px}
-.logo-img{height:40px;width:auto;display:block}
+.logo-img{height:34px;width:auto;display:block}
+.card .lg{display:block;height:58px;width:auto;max-width:62%;object-fit:contain;object-position:left center;margin-bottom:16px;position:relative;filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+.card .name.small{font-size:20px}
 .top .upd{font-size:12px;color:var(--muted);font-weight:600}
 
 /* ---------- hero ---------- */
@@ -106,8 +109,7 @@ footer b{color:var(--hc-orange)}
 <body>
 <header class="top"><div class="wrap">
  <a class="wordmark" href="./" aria-label="Hidalgo Corporation">
-  <!-- Reemplazar por el logo oficial: poner el archivo en assets/ y usar <img class="logo-img" src="assets/logo-hc.svg" alt="Hidalgo Corporation"> -->
-  <svg class="iso" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="20" width="20" height="20" fill="#FF9E1B"/><path d="M20 40V20h0a20 20 0 0 1 20 20z" fill="#000"/><path d="M0 20A20 20 0 0 1 20 0v20z" fill="#000"/><rect x="20" y="0" width="20" height="20" fill="#FF9E1B"/></svg>
+  <img class="logo-img" src="assets/logos/hidalgo-corporation.png" alt="Hidalgo Corporation">
   <div><b>HIDALGO</b><span>CORPORATION</span></div>
  </a>
  <div class="upd" id="upd"></div>
@@ -215,7 +217,7 @@ function spark(b){
 
 function card(b,i){
   const t=b.tema||{}; const style=`--bg:${t.bg||'#222'};--bg2:${t.bg2||'#000'};--ink:${t.ink||'#fff'};--acc:${t.accent_portada||t.accent||'#FF9E1B'};--bf:'${t.font||'Montserrat'}'`;
-  const head=`${DECO}<h2 class="name">${esc(b.nombre)}</h2><div class="acct">Cuenta ${esc(b.cuenta)}</div>`;
+  const head=`${DECO}<img class="lg" src="assets/logos/${b.slug}.png" alt="" onerror="this.remove()"><h2 class="name small">${esc(b.nombre)}</h2><div class="acct">Cuenta ${esc(b.cuenta)}</div>`;
   if(!b.ultimo) return `<div class="card pending" style="${style}" data-i="${i}">${head}<span class="chip"><i></i>Datos pendientes</span><p class="msg">${esc(b.aviso||'Estamos preparando el reporte de esta marca.')}</p><div class="bar"><i></i></div></div>`;
   const u=b.ultimo, mes=MN[+u.mes.slice(5)-1]+' '+u.mes.slice(0,4);
   const cost=v=>v!=null?'Bs '+nf(v,2)+' c/u':'&nbsp;';
