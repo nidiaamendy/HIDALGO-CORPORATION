@@ -22,6 +22,8 @@ python3 build/render.py
 `RAW_DIR` contiene las respuestas de Meta Ads del mes para la cuenta de esa marca. Los nombres de archivo de cada tipo están documentados al inicio de `build_data.py`.
 Los hallazgos de un mes se pueden escribir a mano en `<slug>/data.json` → `months["AAAA-MM"].findings`. Si no hay, el reporte los calcula solo.
 
+Procedimiento diario completo (todas las marcas, datos hasta ayer): `build/ACTUALIZAR.md`.
+
 ## Mes en curso
 
 El reporte puede actualizarse a diario con el mes en curso hasta el día anterior. Ese mes se marca como parcial (`partial`), se compara contra los mismos días del mes anterior (`cmpPrev`, archivos `cmpacct_AAAA-MM.json` y `cmpcamps_AAAA-MM.json`) y muestra una sección con el rendimiento del último día frente al promedio de los 7 días anteriores. Cuando el mes se completa, la comparación vuelve a ser contra el mes anterior completo.
