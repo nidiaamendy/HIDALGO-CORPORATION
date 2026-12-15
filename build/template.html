@@ -298,6 +298,32 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:44px;bor
 .more:hover{background:var(--ac);color:#0b0b0b}
 @media print{.tile{opacity:1!important;transform:none!important}.tiles{grid-template-columns:repeat(4,1fr)!important}.more,.sortl,.filters{display:none!important}}
 @media (prefers-reduced-motion:reduce){.tile{opacity:1;transform:none}}
+
+/* ===== Selector de periodo ===== */
+.nav .pills{overflow:visible}
+.mp{position:relative;display:flex;align-items:center;gap:4px}
+.mp-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);font:inherit;font-weight:800;font-size:14px;padding:7px 12px 7px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:border-color .2s}
+.mp-btn:hover,.mp.open .mp-btn{border-color:var(--ac)}
+.mp-btn em{font-style:normal;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);padding:1px 7px;border-radius:999px}
+.mp-btn svg{width:15px;height:15px;transition:transform .25s}
+.mp.open .mp-btn svg{transform:rotate(180deg)}
+.mp-arw{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text-secondary);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
+.mp-arw:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}
+.mp-arw:disabled{opacity:.3;cursor:default}
+.mp-pan{position:absolute;top:calc(100% + 10px);left:36px;width:340px;background:var(--surface-1);border:1px solid var(--border);border-radius:16px;padding:12px;box-shadow:0 24px 60px -18px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top left;transition:opacity .2s,transform .2s,visibility .2s;z-index:40}
+.mp.open .mp-pan{opacity:1;visibility:visible;transform:none}
+.mp-y{width:100%;text-align:left;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);font:inherit;border-radius:11px;padding:10px 12px;cursor:pointer;margin-bottom:10px}
+.mp-y b{display:block;font-size:14px}.mp-y span{font-size:12px;color:var(--text-muted);font-weight:600}
+.mp-y:hover,.mp-y[aria-current="true"]{border-color:var(--ac)}
+.mp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mp-m{position:relative;border:1px solid transparent;background:transparent;color:var(--text-primary);font:inherit;font-weight:800;font-size:14px;border-radius:10px;padding:8px 4px 6px;cursor:pointer;transition:background .15s,border-color .15s}
+.mp-m small{display:block;font-size:10.5px;color:var(--text-muted);font-weight:600;margin-top:1px}
+.mp-m:hover:not(:disabled){background:var(--surface-2);border-color:var(--border)}
+.mp-m[aria-current="true"]{background:var(--ac);color:#0b0b0b}.mp-m[aria-current="true"] small{color:rgba(0,0,0,.65)}
+.mp-m:disabled{color:var(--text-muted);opacity:.4;cursor:default}
+.mp-m i{position:absolute;top:6px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--ac);animation:ping 1.8s ease-out infinite}
+.mp-m[aria-current="true"] i{background:#0b0b0b}
+@media (max-width:640px){.nav .brand{display:none}.mp-arw{display:none}.mp-pan{left:-70px;width:min(340px,92vw)}.mp-btn{font-size:13px;padding:7px 10px 7px 12px}.mp-btn em{display:none}}
 </style>
 </head>
 <body>
@@ -531,12 +557,23 @@ const kpiCard = (l,v,n,dh) => `<div class="card kpi"><div class="lab">${l}</div>
 
 // ---- NAV
 function nav(cur){
-  $('#nav').innerHTML = `<div class="pills"><a class="back" href="../" title="Ver todas las marcas">← Marcas</a><span class="brand">${BRAND}</span><button class="pill year" data-k="year" aria-pressed="${cur==='year'}">Año ${YEAR}</button>` +
-    KEYS.map(k=>`<button class="pill" data-k="${k}" aria-pressed="${cur===k}"${PARTIAL(k)?` title="Mes en curso: datos al ${pDay(k)}"`:''}>${mShort(k)}${PARTIAL(k)?' ·':''}</button>`).join('') + `</div>` +
+  const ci=KEYS.indexOf(cur), prev=cur==='year'?null:(ci>0?KEYS[ci-1]:'year'), next=cur==='year'?KEYS[0]:(ci<KEYS.length-1?KEYS[ci+1]:null);
+  const lab = cur==='year' ? `Año ${YEAR}` : `${cap(mName(cur))} ${cur.slice(0,4)}`;
+  const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  const grid = MS.map((m,i)=>{ const k=`${YEAR}-${String(i+1).padStart(2,'0')}`, has=!!DATA.months[k];
+    return `<button class="mp-m" data-k="${k}" ${has?'':'disabled'} aria-current="${cur===k}">${m}${has&&PARTIAL(k)?'<i title="Mes en curso"></i>':''}<small>${has?bs(DV[k].spend/1000,1).replace('Bs ','Bs ')+' mil':'—'}</small></button>`; }).join('');
+  $('#nav').innerHTML = `<div class="pills"><a class="back" href="../" title="Ver todas las marcas">← Marcas</a><span class="brand">${BRAND}</span>
+    <div class="mp" id="mp"><button class="mp-arw" id="mp-prev" ${prev?'':'disabled'} aria-label="Periodo anterior">‹</button><button class="mp-btn" id="mp-btn" aria-haspopup="true" aria-expanded="false"><span>${lab}</span>${cur!=='year'&&PARTIAL(cur)?'<em>en curso</em>':''}${chev}</button><button class="mp-arw" id="mp-next" ${next?'':'disabled'} aria-label="Periodo siguiente">›</button>
+     <div class="mp-pan" role="menu"><button class="mp-y" data-k="year" aria-current="${cur==='year'}"><b>Resumen del año ${YEAR}</b><span>${KEYS.length} meses · ${bs(sum(KEYS,k=>DV[k].spend),0)}</span></button><div class="mp-g">${grid}</div></div></div></div>` +
     `<button class="pdfbtn" id="pdfbtn" title="Descargar esta hoja como PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg><span>Descargar PDF</span></button>`;
   $('#pdfbtn').onclick=exportPDF;
-  $('#nav').querySelectorAll('button.pill').forEach(b=>b.onclick=()=>{ location.hash = b.dataset.k==='year' ? 'anio' : 'mes-'+b.dataset.k; });
-  const sel=$('#nav').querySelector('.pill[aria-pressed="true"]'); const pl=$('#nav .pills'); if(sel&&pl) pl.scrollLeft=sel.offsetLeft-pl.offsetLeft-pl.clientWidth/2+sel.clientWidth/2;
+  const go=k=>{ location.hash = k==='year' ? 'anio' : 'mes-'+k; };
+  const mp=$('#mp'), btn=$('#mp-btn'); const setOpen=o=>{ mp.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); };
+  btn.onclick=e=>{ e.stopPropagation(); setOpen(!mp.classList.contains('open')); };
+  mp.querySelectorAll('.mp-pan [data-k]').forEach(b=>b.onclick=()=>{ setOpen(false); go(b.dataset.k); });
+  $('#mp-prev').onclick=()=>prev&&go(prev); $('#mp-next').onclick=()=>next&&go(next);
+  if(!window.__mpDoc){ window.__mpDoc=1; document.addEventListener('click',e=>{ const m=$('#mp'); if(m&&!m.contains(e.target)){ m.classList.remove('open'); $('#mp-btn')&&$('#mp-btn').setAttribute('aria-expanded',false);} });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const m=$('#mp'); if(m) m.classList.remove('open'); } }); }
 }
 
 // ---- YEAR VIEW
