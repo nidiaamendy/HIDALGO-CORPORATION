@@ -23,7 +23,7 @@ def render_brand(data_path, tpl_path, out_path, aviso=None, tema=None):
     else:
         page = open(B('pendiente.html')).read().replace('__TOKENS__', TOKENS).replace('__AVISO__', html.escape(
             aviso or 'Estamos preparando el reporte de esta marca. Aparecerá aquí en cuanto se carguen sus datos.'))
-    page = page.replace('__BRAND__', brand).replace('__ACCOUNT__', acct).replace('__THEME__', js(tema or {}))
+    page = page.replace('__BRAND__', brand).replace('__ACCOUNT__', acct).replace('__THEME__', js(tema or {})).replace('__SLUG__', os.path.basename(os.path.dirname(os.path.abspath(out_path))))
     open(out_path, 'w').write(page)
     print('ok', out_path, len(page), 'meses', len(d.get('months', {})))
     return d

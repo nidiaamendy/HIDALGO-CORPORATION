@@ -116,7 +116,7 @@ for x in rows('ads'):
     if 'id' not in x: continue
     m = mon(x); p = PLAT.get(x.get('publisher_platform'), None)
     ind, v = result_of(x)
-    a = ads[m].setdefault(x['id'], dict(name=x['name'], camp=x.get('campaign_name', ''), spend=0.0, imp=0, results=0, rtype=RTYPE.get(ind, '—'), eng=0, clk=0, lead=0, conv=0, plat={}))
+    a = ads[m].setdefault(x['id'], dict(id=x['id'], name=x['name'], camp=x.get('campaign_name', ''), spend=0.0, imp=0, results=0, rtype=RTYPE.get(ind, '—'), eng=0, clk=0, lead=0, conv=0, plat={}))
     a['spend'] += sp(x); a['imp'] += inum(x['impressions']); a['results'] += v; a['eng'] += inum(x.get('post_engagement')); a['clk'] += inum(x.get('link_click'))
     a['lead'] += inum(x.get('lead')); a['conv'] += inum(x.get(CONV))
     if p:
